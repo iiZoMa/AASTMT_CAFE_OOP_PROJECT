@@ -1,49 +1,45 @@
 package com.Classes;
 
-public class User {
+public abstract class User {
 
-    private int userId;
-    private static int nextId = 1;
+
     private String firstName;
     private String lastName;
     private String password;
     private String phone;
     private String role;
 
-    public User(String firstName, String lastName, String phone, String password) {
-        this.userId = nextId++;
+    protected User(String firstName, String lastName, String phone, String password,String role) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
         this.password = password;
-        this.role = "Customer";
+        this.role = role;
     }
-    protected User(String role){
-        this.role=role;
+
+    public boolean checkPassword(String enteredPassword) {
+        return password.equals(enteredPassword);
     }
 
     // Getters
-    public int getUserId() {
-        return userId;
-    }
 
     public String getFirstName() {
         return firstName;
+    }
+
+    public String getFullName(){
+        return firstName +" "+ lastName;
     }
 
     public String getLastName() {
         return lastName;
     }
 
-    public String getUserPassword() {
-        return password;
-    }
-
-    public String getUserRole() {
+    public String getRole() {
         return role;
     }
 
-    public String getUserPhone() {
+    public String getPhone() {
         return phone;
     }
 
@@ -56,11 +52,12 @@ public class User {
         this.lastName = lastName;
     }
 
-    public void setUserPassword(String password) {
+    public void setPassword(String password) {
         this.password = password;
     }
 
-    public void setUserPhone(String phone) {
+    public void setPhone(String phone) {
         this.phone = phone;
     }
+
 }

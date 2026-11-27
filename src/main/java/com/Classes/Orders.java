@@ -3,7 +3,6 @@ package com.Classes;
 public class Orders {
     private int order_id;
     private static int nextOrderId=1;
-
     private String order_method;
     private String payment_method;
     private String order_status;
