@@ -1,0 +1,16 @@
+package com.Classes;
+
+public class OrderItems {
+    public int order_item_id;
+    public int quantity;
+    public double subtotal;
+    public double cost_subtotal;
+    public static int globalOrderitem=0;
+    OrderItems(int quantity){
+        this.quantity = quantity;
+        subtotal = 0.0;
+        cost_subtotal=0.0;
+        order_item_id=globalOrderitem;
+        globalOrderitem++;
+    }
+}

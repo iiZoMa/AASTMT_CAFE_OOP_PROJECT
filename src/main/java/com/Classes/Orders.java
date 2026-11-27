@@ -16,7 +16,5 @@ public class Orders {
         this.payment_method = payment_method;
         this.order_status = "pending";
         this.total_amount = 0.0;
-
-
     }
 }
