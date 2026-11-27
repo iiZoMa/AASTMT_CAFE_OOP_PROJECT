@@ -1,19 +1,20 @@
 package com.Classes;
+import java.time.LocalDateTime;
 
 public class Orders {
-    private int order_id;
-    private static int nextOrderId=1;
-    private String order_method;
-    private String payment_method;
-    private String order_status;
-    private double total_amount;
-    private int created_at;
+    Customer customer;
+    Cashier cashier;
+    private int orderid;
+
+    private OrderStatus status;
+    private OrderMethod method;
+    String notes;
+    LocalDateTime CreatedAt;
 
 
-    Orders(String order_method,String payment_method,String order_status){
-        this.order_method=order_method;
-        this.payment_method = payment_method;
-        this.order_status = "pending";
-        this.total_amount = 0.0;
+
+
+    Orders(){
+        this.status=OrderStatus.PENDING;
     }
 }
