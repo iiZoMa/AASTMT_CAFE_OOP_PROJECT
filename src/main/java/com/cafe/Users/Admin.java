@@ -1,4 +1,4 @@
-package com.Classes;
+package com.cafe.Users;
 
 public class Admin extends Employees {
     private static int AdminNextId = 1;
