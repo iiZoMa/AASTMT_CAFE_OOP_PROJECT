@@ -1,4 +1,4 @@
-package com.Classes;
+package com.cafe.Users;
 
 public class Cashier extends Employees {
     private static int CashierNextId = 1;

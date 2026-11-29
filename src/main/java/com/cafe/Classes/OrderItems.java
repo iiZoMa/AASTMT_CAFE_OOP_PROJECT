@@ -1,4 +1,4 @@
-package com.Classes;
+package com.cafe.Classes;
 
 public class OrderItems {
     public int order_item_id;

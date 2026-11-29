@@ -1,4 +1,4 @@
-package com.Classes;
+package com.cafe.Users;
 
 public abstract class User {
 
