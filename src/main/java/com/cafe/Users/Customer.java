@@ -1,4 +1,4 @@
-package com.Classes;
+package com.cafe.Users;
 
 public class Customer extends User {
     private static int CustomerNextId = 1;
