@@ -1,8 +1,10 @@
 package com.Classes;
 
 public class OrderItems {
-    public int order_item_id;
-    public int quantity;
+    private Products product;
+
+    private int quantity;
+
     public double subtotal;
     public double cost_subtotal;
     public static int globalOrderitem=0;
