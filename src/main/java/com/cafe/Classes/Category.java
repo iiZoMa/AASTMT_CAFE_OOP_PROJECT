@@ -1,4 +1,4 @@
-package com.Classes;
+package com.cafe.Classes;
 
 public class Category {
     private final  int categoryId;
