@@ -31,7 +31,8 @@ public class Orders {
         return orderid;
     }
 //    will complete methods when product class is fully added
-    public void addItem(product product , int quantity){
+
+    public void addItem(Products product , int quantity){
         if(product == null){
             throw new IllegalArgumentException("product can't be null");
         }
@@ -40,10 +41,21 @@ public class Orders {
         }
 //        enhanced for loop used for looping through lists easier
         for(OrderItems item:items){
+            if (item.getPRODUCT().getProductId()==product.getProductId()){
+                item.setQuantity(item.getQuantity()+quantity);
+                return;
+            }
 
         }
-
+        items.add(new OrderItems(product , quantity));
     }
+//    void removeItem(int productId){
+//        for(OrderItems item:items){
+//            if (item.getPRODUCT().getProductId()==productId()){
+//                item.remove
+//            }
+//    }
+
 //    public void removeItem(int orderid){}
 //    public void updateQuantity(int itemid,int quantity){}
    /* public BigDecimal calculateTotal(){
