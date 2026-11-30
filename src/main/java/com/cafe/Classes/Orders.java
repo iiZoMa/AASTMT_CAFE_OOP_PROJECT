@@ -31,7 +31,19 @@ public class Orders {
         return orderid;
     }
 //    will complete methods when product class is fully added
-//    public void addItem(product item , int itemid){}
+    public void addItem(product product , int quantity){
+        if(product == null){
+            throw new IllegalArgumentException("product can't be null");
+        }
+        if(quantity <= 0){
+            throw new IllegalArgumentException("quantity can't be zero or negative");
+        }
+//        enhanced for loop used for looping through lists easier
+        for(OrderItems item:items){
+
+        }
+
+    }
 //    public void removeItem(int orderid){}
 //    public void updateQuantity(int itemid,int quantity){}
    /* public BigDecimal calculateTotal(){
