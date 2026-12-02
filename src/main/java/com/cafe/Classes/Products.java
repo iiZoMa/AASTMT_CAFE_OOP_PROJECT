@@ -12,6 +12,7 @@ public class Products {
     private boolean isAvailable;
     private Category category;
 
+
     public Products(String name, BigDecimal price , String description, Category category){
         this.name=name;
         this.price=price;
