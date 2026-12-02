@@ -49,15 +49,33 @@ public class Orders {
         }
         items.add(new OrderItems(product , quantity));
     }
-//    void removeItem(int productId){
-//        for(OrderItems item:items){
-//            if (item.getPRODUCT().getProductId()==productId()){
-//                item.remove
-//            }
-//    }
 
-//    public void removeItem(int orderid){}
-//    public void updateQuantity(int itemid,int quantity){}
+    public void removeItem(int productId){
+        for(int i=0 ;  i<items.size(); i++){
+            if (items.get(i).getProduct().getProductId()== productId){
+                items.remove(i);
+                return;
+                }
+            throw new IllegalArgumentException("product not found in order");
+            }
+        }
+
+    public void updateQuantity(int productId,int newQuantity){
+    if(newQuantity<0){
+        throw new IllegalArgumentException("quantity can't be negative");}
+        for(int i=0 ;  i<items.size(); i++){
+            if (items.get(i).getProduct().getProductId()== productId){
+                if(newQuantity==0){
+                items.remove(i);}
+                else{items.get(i).setQuantity(newQuantity);}
+                return;
+            }
+            throw new IllegalArgumentException("product not found in order");
+        }
+    }
+
+
+
    /* public BigDecimal calculateTotal(){
         for(OrderItems item:items){
             BigDecimal total;

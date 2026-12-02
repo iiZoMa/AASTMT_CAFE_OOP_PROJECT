@@ -19,8 +19,17 @@ public class OrderItems {
     void setQuantity(int quantity){
         this.quantity+=quantity;
     }
+
     BigDecimal getSubtotal(){
         return itemPrice.multiply(BigDecimal.valueOf(quantity));
     }
+    Products getProduct(){
+        return PRODUCT;
+    }
+    BigDecimal getItemPrice(){
+        return itemPrice;
+    }
+
+
 
 }
