@@ -1,0 +1,15 @@
+package com.cafe.Controllers;
+
+import com.cafe.Users.Admin;
+import com.cafe.Users.Cashier;
+import com.cafe.Users.Customer;
+import com.cafe.Users.User;
+
+import java.util.ArrayList;
+// this will be more main " memory " since we are using methods so nothing becomes local
+public class AppData {
+    public static ArrayList<Customer> customer = new ArrayList<>();
+    public static ArrayList<Cashier> cashier = new ArrayList<>();
+    public static ArrayList<Admin> admin = new ArrayList<>();
+    public static User currentuser = null;
+}

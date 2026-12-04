@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.AccountCreationController">
+   <children>
+      <Button fx:id="loginC" layoutX="173.0" layoutY="221.0" mnemonicParsing="false" onAction="#loginCustomer" prefHeight="25.0" prefWidth="254.0" text="Login as customer" />
+      <Button fx:id="signUpButton" layoutX="173.0" layoutY="188.0" mnemonicParsing="false" onAction="#signUpCustomer" prefHeight="25.0" prefWidth="254.0" text="Sign up as customer" />
+      <Button fx:id="loginE" layoutX="173.0" layoutY="258.0" mnemonicParsing="false" onAction="#signInEmployee" prefHeight="25.0" prefWidth="254.0" text="Login as employee" />
+      <Label alignment="CENTER" layoutX="173.0" layoutY="147.0" prefHeight="17.0" prefWidth="254.0" text="AASTMT CAFE" textAlignment="CENTER" />
+   </children>
+</AnchorPane>

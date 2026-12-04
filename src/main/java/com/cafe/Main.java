@@ -1,7 +1,44 @@
 package com.cafe;
-public class Main {
-    static void main() {
+import com.cafe.Controllers.AppData;
+import com.cafe.Users.Admin;
+import com.cafe.Users.Cashier;
+import com.cafe.Users.Customer;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.*;
+import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.image.Image;
 
-        }
+import java.util.Collections;
+
+
+public class Main extends Application{
+    @Override
+    public void start(Stage mainStage) throws Exception {// this will be our actual main
+        Parent root = FXMLLoader.load(getClass().getResource("/Scenes/accountCreationScene.fxml"));
+        Scene scene = new Scene(root);
+        mainStage.setTitle("AASTMT CAFE APP");// the title for the window
+        Image windowIcon = new Image("/images/img.png");// the small icon for the window
+        mainStage.getIcons().add(windowIcon);//sets the icon
+
+        // this is a dummy database to test functions
+        Collections.addAll(AppData.customer,
+                new Customer("abdelrahman","ahmed","01000000001","password1"),
+                new Customer("moller","ayman","01000000002","password2"),
+                new Customer("Hazem","ibrahim","01000000003","password3"));
+        Collections.addAll(AppData.cashier,
+                new Cashier("ali","ahmed","1234567911","password1")
+                );
+        Collections.addAll(AppData.admin,
+                new Admin("mohammed","eid","11987654321","password2")
+                );
+
+        mainStage.setScene(scene);
+        mainStage.show();
+    }
+    public static void main(String[] args) {
+
+        launch(args);
+    }
     }
 

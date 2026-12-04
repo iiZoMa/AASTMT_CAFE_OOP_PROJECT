@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.CashierController">
+   <children>
+      <Label fx:id="nameLabel" layoutX="25.0" layoutY="26.0" text="Hello user" />
+      <Button layoutX="411.0" layoutY="22.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="92.0" text="INVENTORY" />
+      <Line endX="499.0" layoutX="101.0" layoutY="59.0" startX="-100.0" />
+      <Label alignment="CENTER" layoutX="273.0" layoutY="74.0" prefHeight="17.0" prefWidth="54.0" text="MENU" />
+      <Button fx:id="signoutButton" layoutX="519.0" layoutY="22.0" mnemonicParsing="false" onAction="#signout" prefHeight="25.0" prefWidth="67.0" text="SIGNOUT">
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor></Button>
+   </children>
+</AnchorPane>

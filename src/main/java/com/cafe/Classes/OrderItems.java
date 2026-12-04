@@ -4,7 +4,7 @@ public class OrderItems {
     private Products product;
 
     private int quantity;
-
+    public int order_item_id;
     public double subtotal;
     public double cost_subtotal;
     public static int globalOrderitem=0;

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.AccountCreationController">
+   <children>
+      <Label alignment="CENTER" layoutX="162.0" layoutY="90.0" prefHeight="17.0" prefWidth="281.0" text="LOGIN AS CASHIER" />
+      <PasswordField fx:id="passwordField" layoutX="225.0" layoutY="200.0" prefHeight="25.0" prefWidth="158.0" promptText="Enter password">
+         <cursor>
+            <Cursor fx:constant="TEXT" />
+         </cursor></PasswordField>
+      <Label layoutX="226.0" layoutY="183.0" prefHeight="17.0" prefWidth="71.0" text="Password" />
+      <Button fx:id="submitSignUp" layoutX="273.0" layoutY="243.0" mnemonicParsing="false" onAction="#loginCashier" text="Login" />
+      <TextField fx:id="phoneNoField" layoutX="225.0" layoutY="149.0" prefHeight="25.0" prefWidth="158.0" promptText="Enter phone Number">
+         <cursor>
+            <Cursor fx:constant="TEXT" />
+         </cursor>
+      </TextField>
+      <Label layoutX="222.0" layoutY="132.0" text="Phone number" />
+      <Label fx:id="errorLabel" layoutX="127.0" layoutY="225.0" text="*No such account exists. make sure you enter the right information" textFill="RED" visible="false" />
+   </children>
+</AnchorPane>

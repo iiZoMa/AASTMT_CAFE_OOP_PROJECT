@@ -42,6 +42,7 @@ public abstract class User {
     public String getPhone() {
         return phone;
     }
+    public String getPassword(){return password;};
 
     // Setters
     public void setFirstName(String firstName) {

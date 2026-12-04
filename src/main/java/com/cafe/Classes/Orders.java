@@ -16,4 +16,5 @@ public class Orders {
         this.order_status = "pending";
         this.total_amount = 0.0;
     }
+
 }
