@@ -1,16 +1,19 @@
 package com.cafe.Classes;
 
+import java.math.BigDecimal;
+
 public class Products {
     private final int productId;
     private static int productNextId = 1;
 
     private String name;
-    private double price;
+    private BigDecimal price;
     private String description;
     private boolean isAvailable;
     private Category category;
 
-    public Products(String name, double price ,String description, Category category){
+
+    public Products(String name, BigDecimal price , String description, Category category){
         this.name=name;
         this.price=price;
         this.description=description;
@@ -26,7 +29,7 @@ public class Products {
         return name;
     }
 
-    public  double getPrice(){
+    public BigDecimal getPrice(){
         return price;
     }
 
@@ -43,7 +46,7 @@ public class Products {
         this.name=name;
     }
 
-    public void setPrice(double price){
+    public void setPrice(BigDecimal price){
         this.price=price;
     }
 

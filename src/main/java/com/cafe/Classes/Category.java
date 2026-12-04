@@ -5,7 +5,7 @@ public class Category {
     private static int categoryNextId=1;
 
     private String name;
-//    PRIVATE String description;
+//    private String description;
 
 
     public Category(String name){

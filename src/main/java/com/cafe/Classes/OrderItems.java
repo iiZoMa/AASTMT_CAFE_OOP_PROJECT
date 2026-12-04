@@ -1,18 +1,35 @@
 package com.cafe.Classes;
 
-public class OrderItems {
-    private Products product;
+import java.math.BigDecimal;
 
+public class OrderItems {
+    final private Products PRODUCT;
     private int quantity;
-    public int order_item_id;
-    public double subtotal;
-    public double cost_subtotal;
-    public static int globalOrderitem=0;
-    OrderItems(int quantity){
-        this.quantity = quantity;
-        subtotal = 0.0;
-        cost_subtotal=0.0;
-        order_item_id=globalOrderitem;
-        globalOrderitem++;
+    private BigDecimal itemPrice;
+
+//constructor
+    OrderItems(Products product , int quantity ){
+        this.quantity=quantity;
+        this.PRODUCT =product;
+        this.itemPrice=PRODUCT.getPrice();
     }
+    int getQuantity(){return quantity;}
+    Products getPRODUCT(){return PRODUCT;}
+
+    void setQuantity(int quantity){
+        this.quantity+=quantity;
+    }
+
+    BigDecimal getSubtotal(){
+        return itemPrice.multiply(BigDecimal.valueOf(quantity));
+    }
+    Products getProduct(){
+        return PRODUCT;
+    }
+    BigDecimal getItemPrice(){
+        return itemPrice;
+    }
+
+
+
 }
