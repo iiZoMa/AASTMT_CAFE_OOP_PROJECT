@@ -3,6 +3,7 @@ import com.cafe.Users.*;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
+import java.math.BigDecimal;
 
 public class Orders {
     private Customer customer;
@@ -13,19 +14,21 @@ public class Orders {
     private String notes;
     private LocalDateTime CreatedAt;
     private List <OrderItems> items;
+    private static int globalID=0;
 
 
 
 
-    Orders(Customer customer , Cashier cashier , int orderid , OrderMethod method , String notes ){
+    Orders(Customer customer , Cashier cashier , OrderMethod method , String notes ){
         this.status=OrderStatus.PENDING;
         this.customer=customer;
         this.cashier=cashier;
-        this.orderid=orderid;
+        this.orderid=globalID;
         this.method=method;
         this.notes=notes;
         this.CreatedAt=LocalDateTime.now();
         this.items=new ArrayList<>();
+        globalID++;
     }
     public int getOrderid(){
         return orderid;
@@ -70,16 +73,16 @@ public class Orders {
                 else{items.get(i).setQuantity(newQuantity);}
                 return;
             }
-            throw new IllegalArgumentException("product not found in order");
         }
+        throw new IllegalArgumentException("product not found in order");
     }
 
 
-
-   /* public BigDecimal calculateTotal(){
+   public BigDecimal calculateTotal(){
+       BigDecimal total=new BigDecimal(0);
         for(OrderItems item:items){
-            BigDecimal total;
-        }
-    }*/
+            total=total.add(item.getSubtotal());}
+        return total;
+    }
 
 }
