@@ -30,4 +30,9 @@ public class AdminController extends PrimaryController {
             switchScene(e, loader);
         }
     }
+
+    public void inventoryselect(ActionEvent e) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/inventory.fxml"));
+        switchScene(e,loader);
+    }
 }

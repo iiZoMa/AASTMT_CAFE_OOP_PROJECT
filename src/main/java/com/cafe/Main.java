@@ -1,4 +1,7 @@
 package com.cafe;
+import com.cafe.Classes.IngredientMeasuringUnits;
+import com.cafe.Classes.IngredientType;
+import com.cafe.Classes.Ingredients;
 import com.cafe.Controllers.AppData;
 import com.cafe.Users.Admin;
 import com.cafe.Users.Cashier;
@@ -30,7 +33,11 @@ public class Main extends Application{
                 new Cashier("ali","ahmed","1234567911","password1")
                 );
         Collections.addAll(AppData.admin,
-                new Admin("mohammed","eid","11987654321","password2")
+                new Admin("mohammed","eid","1","password2")
+                );
+        Collections.addAll(AppData.ingredients,
+                new Ingredients("potato",42,1.1,42, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM),
+                new Ingredients("rice",40,1.0,40,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM)
                 );
 
         mainStage.setScene(scene);

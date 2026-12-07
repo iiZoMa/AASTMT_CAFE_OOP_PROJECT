@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.InventoryController">
+   <children>
+      <Line endX="322.5" endY="-6.0" layoutX="278.0" layoutY="46.0" startX="-278.0" startY="-6.0" />
+      <Label layoutX="268.0" layoutY="14.0" text="INVENTORY" />
+      <VBox layoutX="52.0" layoutY="88.0" prefHeight="200.0" prefWidth="100.0" />
+      <Button layoutX="456.0" layoutY="50.0" mnemonicParsing="false" text="add product" />
+      <ListView fx:id="inventoryListView" layoutX="3.0" layoutY="100.0" onEditStart="#initialize" prefHeight="200.0" prefWidth="585.0" />
+      <AnchorPane layoutX="124.0" layoutY="27.0" prefHeight="347.0" prefWidth="353.0" style="-fx-background-color: white; -fx-border-color: black;">
+         <children>
+            <Label layoutX="129.0" layoutY="14.0" text="ADD INGREDIENT" />
+            <TextField fx:id="nameLabel" layoutX="14.0" layoutY="54.0" promptText="Enter name">
+               <cursor>
+                  <Cursor fx:constant="TEXT" />
+               </cursor>
+            </TextField>
+            <Label layoutX="14.0" layoutY="37.0" text="Name" />
+            <Label layoutX="218.0" layoutY="37.0" text="Type" />
+            <Spinner fx:id="maxThreshold" layoutX="14.0" layoutY="109.0" />
+            <Label layoutX="17.0" layoutY="92.0" text="Max threshold" />
+            <Label layoutX="18.0" layoutY="145.0" text="Low threshold" />
+            <Spinner fx:id="lowThreshold" editable="true" layoutX="14.0" layoutY="161.0" />
+            <Label layoutX="224.0" layoutY="101.0" text="Measuring Units" />
+            <ChoiceBox fx:id="measuringUnitChoice" layoutX="224.0" layoutY="122.0" prefHeight="25.0" prefWidth="113.0" />
+            <ChoiceBox fx:id="foodType" layoutX="218.0" layoutY="54.0" prefHeight="25.0" prefWidth="113.0" />
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

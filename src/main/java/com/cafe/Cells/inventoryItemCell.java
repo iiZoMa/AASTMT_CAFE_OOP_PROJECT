@@ -1,0 +1,40 @@
+package com.cafe.Cells;
+
+import com.cafe.Classes.Ingredients;
+import com.cafe.Controllers.AppData;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.layout.HBox;
+
+import java.io.IOException;
+
+public class inventoryItemCell extends ListCell<Ingredients> {
+    @FXML
+    private HBox rootContainer;
+    @FXML
+    private Label nameLabel;
+
+    @Override
+    protected void updateItem(Ingredients ingredients,boolean empty){
+        super.updateItem(ingredients,empty);
+
+        if(empty||ingredients == null){
+            setText(null);
+            setGraphic(null);
+        }else{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/inventoryItemCell.fxml"));
+            loader.setController(this);
+            try {
+                rootContainer = loader.load();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            nameLabel.setText(ingredients.getName());
+            setText(null);
+            setGraphic(rootContainer);
+        }
+
+    }
+}
