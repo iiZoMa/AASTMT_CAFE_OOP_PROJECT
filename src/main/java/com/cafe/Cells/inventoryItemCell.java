@@ -1,5 +1,6 @@
 package com.cafe.Cells;
 
+import com.cafe.Classes.Category;
 import com.cafe.Classes.Ingredients;
 import com.cafe.Controllers.AppData;
 import javafx.fxml.FXML;
@@ -15,6 +16,8 @@ public class inventoryItemCell extends ListCell<Ingredients> {
     private HBox rootContainer;
     @FXML
     private Label nameLabel;
+    @FXML
+    private Label categoryName;
 
     @Override
     protected void updateItem(Ingredients ingredients,boolean empty){
@@ -32,6 +35,7 @@ public class inventoryItemCell extends ListCell<Ingredients> {
                 throw new RuntimeException(e);
             }
             nameLabel.setText(ingredients.getName());
+            categoryName.setText(ingredients.getType().toString());
             setText(null);
             setGraphic(rootContainer);
         }

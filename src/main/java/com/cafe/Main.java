@@ -36,8 +36,8 @@ public class Main extends Application{
                 new Admin("mohammed","eid","1","password2")
                 );
         Collections.addAll(AppData.ingredients,
-                new Ingredients("potato",42,1.1,42, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM),
-                new Ingredients("rice",40,1.0,40,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM)
+                new Ingredients("potato",42.0,1.1, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM),
+                new Ingredients("rice",40.0,1.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM)
                 );
 
         mainStage.setScene(scene);

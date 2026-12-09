@@ -14,6 +14,7 @@
    </padding>
    <children>
       <Label fx:id="nameLabel" text="Label" />
+      <Label fx:id="categoryName" layoutX="18.0" layoutY="29.0" text="Label" textFill="#868080" />
       <Region prefWidth="200.0" HBox.hgrow="ALWAYS" />
       <Button fx:id="editItem" mnemonicParsing="false">
          <graphic>
