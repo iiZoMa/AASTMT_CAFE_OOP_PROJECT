@@ -10,14 +10,13 @@ public class OrderService {
     private OrderRepository orderRepository;
     private AuthorizationService auth;
 
-    public OrderService(OrderRepository orderRepository,
-                        AuthorizationService auth){
+    public OrderService(OrderRepository orderRepository,AuthorizationService auth){
         this.orderRepository= orderRepository;
         this.auth= auth;
     }
 
-    public void addOrder(Admin admin, Orders order){
-        auth.checkAdmin(admin);
+    public void addOrder( Employees employee,Orders order){
+        auth.checkEmployee(employee);
         orderRepository.addOrder(order);
     }
 
@@ -26,11 +25,13 @@ public class OrderService {
        return orderRepository.removeOrder(orderId);
     }
 
-    public ArrayList<Orders> getAllOrders(){
+    public ArrayList<Orders> getAllOrders(Employees employee){
+        auth.checkEmployee(employee);
         return orderRepository.getAllOrders();
     }
 
-    public Orders getOrderById(int orderId){
+    public Orders getOrderById(Employees employee,int orderId){
+        auth.checkEmployee(employee);
         return orderRepository.getOrderById(orderId);
     }
 }

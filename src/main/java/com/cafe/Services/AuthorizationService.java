@@ -1,6 +1,7 @@
 package com.cafe.Services;
 
 import com.cafe.Users.Admin;
+import com.cafe.Users.Employees;
 
 public class AuthorizationService {
     public void checkAdmin(Admin admin){
@@ -9,4 +10,11 @@ public class AuthorizationService {
         }
 
     }
+
+    public void checkEmployee(Employees employee){
+        if (employee==null){
+            throw new SecurityException("Only Employee can manage this");
+        }
+    }
+
 }
