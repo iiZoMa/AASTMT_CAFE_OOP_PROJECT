@@ -40,6 +40,23 @@ public class Ingredients {
         return this.type;
     }
 
+    public void setLowThresHold(double value){
+        this.lowThresHold = value;
+    }
+    public void setMaxThresHold(double value){
+        this.maxThresHold = value;
+    }
+    public void setName(String name){
+        this.name = name;
+    }
+    public void setType(IngredientType type){
+        this.type = type;
+    }
+    public void setUnit(IngredientMeasuringUnits unit){
+        this.unit = unit;
+    }
+
+
     public static boolean checkExistingingredient(String check){
         for(int i =0;i< ingredients.size();i++){
             if(ingredients.get(i).getName().equals(check)){

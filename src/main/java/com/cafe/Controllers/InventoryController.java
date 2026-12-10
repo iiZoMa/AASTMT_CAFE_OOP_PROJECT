@@ -12,32 +12,34 @@ import com.cafe.Cells.inventoryItemCell;
 import javafx.scene.layout.AnchorPane;
 
 public class InventoryController extends PrimaryController{
-
+    //ingredient creation
     @FXML
     private ListView<Ingredients> inventoryListView;
     @FXML
-    private ChoiceBox<IngredientType> foodType;
+    private ChoiceBox<IngredientType> foodType,editFoodType;
     @FXML
-    private  ChoiceBox<IngredientMeasuringUnits> measuringUnitChoice;
+    private  ChoiceBox<IngredientMeasuringUnits> measuringUnitChoice,editMeasuringUnitChoice;
     @FXML
-    private Spinner<Double> maxThreshold;
+    private Spinner<Double> maxThreshold,lowThreshold,editMaxThreshold,editLowThreshold;
     @FXML
-    private Spinner<Double> lowThreshold;
+    private TextField ingredientCreateName,editIngredientName;
     @FXML
-    private TextField ingredientCreateName;
+    private Label errorLabel,errorLabel1;
     @FXML
-    private Label errorLabel;
-    @FXML
-    private AnchorPane addIngredientPopup;
+    private AnchorPane addIngredientPopup,editItemPopup;
 
     SpinnerValueFactory<Double> maxValue = new SpinnerValueFactory.DoubleSpinnerValueFactory(0.0,1000.0,0.0);
     SpinnerValueFactory<Double> minValue = new SpinnerValueFactory.DoubleSpinnerValueFactory(0.0,1000.0,0);
+    SpinnerValueFactory<Double> editMaxValue = new SpinnerValueFactory.DoubleSpinnerValueFactory(0.0,1000.0,0.0);
+    SpinnerValueFactory<Double> editMinValue = new SpinnerValueFactory.DoubleSpinnerValueFactory(0.0,1000.0,0);
     @FXML
     public void initialize(){
         inventoryListView.setItems(AppData.ingredients);
-        inventoryListView.setCellFactory(listView -> new inventoryItemCell());
+        inventoryListView.setCellFactory(listView -> new inventoryItemCell(this));
         foodType.getItems().setAll(IngredientType.values());
+        editFoodType.getItems().setAll(IngredientType.values());
         measuringUnitChoice.getItems().setAll(IngredientMeasuringUnits.values());
+        editMeasuringUnitChoice.getItems().setAll(IngredientMeasuringUnits.values());
 
         maxThreshold.setValueFactory(maxValue);
 
@@ -96,10 +98,52 @@ public class InventoryController extends PrimaryController{
         maxValue.setValue(0.0);
         minValue.setValue(0.0);
         addIngredientPopup.setVisible(false);
+        editItemPopup.setVisible(false);
         foodType.setDisable(true);
         measuringUnitChoice.setDisable(true);
         maxThreshold.setDisable(true);
         lowThreshold.setDisable(true);
+        errorLabel.setVisible(false);
+    }
+    private Ingredients current;
+    public void editItemButton(ActionEvent e,Ingredients ingredient){
+        current = ingredient;
+        editItemPopup.setVisible(true);
+        editIngredientName.setText(ingredient.getName());
+        editFoodType.setValue(ingredient.getType());
+        editMaxValue.setValue(ingredient.getMaxThresHold());
+        editMaxThreshold.setValueFactory(editMaxValue);
+        editMinValue.setValue(ingredient.getLowThresHold());
+        editLowThreshold.setValueFactory(editMinValue);
+        editMeasuringUnitChoice.setValue(ingredient.getUnit());
+
     }
 
-}
+    public void updateItem(ActionEvent e){
+            if(maxValue!=null && minValue!=null && editIngredientName.getText()!= ""){
+                current.setLowThresHold(editLowThreshold.getValue());
+                current.setMaxThresHold(editMaxThreshold.getValue());
+                current.setName(editIngredientName.getText());
+                current.setType(editFoodType.getValue());
+                current.setUnit(editMeasuringUnitChoice.getValue());
+                inventoryListView.refresh();
+                resetForm(e);
+            }else{
+                giveError("*All information is required.nothing can be left empty",errorLabel);
+            }
+
+        }
+
+        public void deleteIngredient(ActionEvent e,Ingredients ingredient){
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Ingredient removal");
+        alert.setHeaderText("You are about to delete " + ingredient.getName());
+        alert.setContentText("Proceed removal?");
+        if(alert.showAndWait().get() == ButtonType.OK){
+            AppData.ingredients.remove(ingredient);
+            inventoryListView.refresh();
+        }
+        }
+    }
+
+
