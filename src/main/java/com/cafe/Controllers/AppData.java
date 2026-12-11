@@ -17,5 +17,5 @@ public class AppData {
     public static ArrayList<Admin> admin = new ArrayList<>();
     public static User currentuser = null;
     public static final ObservableList<Ingredients> ingredients = FXCollections.observableArrayList();
-    public static ArrayList<Products> products;
+    public static ObservableList<Products> products = FXCollections.observableArrayList();
 }

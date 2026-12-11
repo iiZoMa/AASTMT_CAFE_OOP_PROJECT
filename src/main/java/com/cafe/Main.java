@@ -1,8 +1,5 @@
 package com.cafe;
-import com.cafe.Classes.IngredientMeasuringUnits;
-import com.cafe.Classes.IngredientType;
-import com.cafe.Classes.Ingredients;
-import com.cafe.Classes.Products;
+import com.cafe.Classes.*;
 import com.cafe.Controllers.AppData;
 import com.cafe.Users.Admin;
 import com.cafe.Users.Cashier;
@@ -15,6 +12,7 @@ import javafx.scene.image.Image;
 
 import java.math.BigDecimal;
 import java.util.Collections;
+
 
 
 public class Main extends Application{
@@ -42,8 +40,18 @@ public class Main extends Application{
                 new Ingredients("rice",1.0,145.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM)
                 );
         Collections.addAll(AppData.products,
-                new Products("Chicken Shawerma",new BigDecimal(70.50)),"Syrian chicken shawerma with garlic sauce"
-                )
+                // SYRIANSANDWICHES (4 items so horizontal scrolling triggers)
+                new Products("Chicken Shawerma", new BigDecimal("70.50"), "Syrian chicken shawerma with garlic sauce", foodCategory.SYRIANSANDWICHES, "/images/shawermaPhoto.png"),
+                new Products("Beef Shawerma", new BigDecimal("85.00"), "Syrian beef shawerma with tahini and pickles", foodCategory.SYRIANSANDWICHES, "/images/shawermaPhoto.png"),
+                new Products("Shawerma Combo", new BigDecimal("110.00"), "Double shawerma wrap served with fries and toum", foodCategory.SYRIANSANDWICHES, "/images/shawermaPhoto.png"),
+                new Products("Chicken Fajita", new BigDecimal("75.00"), "Grilled chicken strips with peppers and melted cheese", foodCategory.SYRIANSANDWICHES, "/images/shawermaPhoto.png"),
+
+                // FRESHJUICE (4 items so both vertical and horizontal scrolling can be tested)
+                new Products("Orange Juice", new BigDecimal("25.00"), "Freshly squeezed baladi orange juice", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png"),
+                new Products("Mango Juice", new BigDecimal("35.00"), "Thick natural Egyptian mango juice", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png"),
+                new Products("Strawberry Juice", new BigDecimal("30.00"), "Chilled fresh strawberry blend", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png"),
+                new Products("Lemon Mint", new BigDecimal("22.50"), "Iced lemon juice blended with fresh mint leaves", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png")
+        );
 
         mainStage.setScene(scene);
         mainStage.show();

@@ -29,7 +29,7 @@
             <Cursor fx:constant="HAND" />
          </cursor></Button>
       <Label layoutX="123.0" layoutY="170.0" text="INVENTORY" />
-      <Button layoutX="254.0" layoutY="86.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="92.0">
+      <Button layoutX="254.0" layoutY="86.0" mnemonicParsing="false" onAction="#menuselect" prefHeight="25.0" prefWidth="92.0">
          <graphic>
             <ImageView fitHeight="76.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
                <image>

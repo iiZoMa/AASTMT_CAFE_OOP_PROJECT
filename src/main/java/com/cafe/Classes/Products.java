@@ -13,11 +13,12 @@ public class Products {
     private BigDecimal price;
     private String description;
     private boolean isAvailable;
-    private Category category;
+    private Category category_;
     private String imagePath;
+    private foodCategory category;
 
 
-    public Products(String name, BigDecimal price , String description, Category category,String imagePath){
+    public Products(String name, BigDecimal price , String description,foodCategory category,String imagePath){
         this.name=name;
         this.price=price;
         this.description=description;
@@ -38,7 +39,7 @@ public class Products {
         return price;
     }
 
-    public  Category getCategory(){
+    public  foodCategory getCategory(){
         return category;
     }
 
@@ -62,7 +63,7 @@ public class Products {
         this.description=description;
     }
 
-    public void setCategory(Category category){
+    public void setCategory(foodCategory category){
         this.category=category;
     }
 
