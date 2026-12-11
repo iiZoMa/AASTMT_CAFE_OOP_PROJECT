@@ -15,6 +15,7 @@ public class Orders {
     private String notes;
     private LocalDateTime createdAt;
     private List <OrderItems> items;
+    private List<Payment> payments;
     private static int globalID=0;
 
 
@@ -34,6 +35,7 @@ public class Orders {
         this.notes=notes;
         this.createdAt=LocalDateTime.now();
         this.items=new ArrayList<>();
+        this.payments=new ArrayList<>();
         globalID++;
     }
 //Getters
@@ -52,18 +54,23 @@ public class Orders {
     public LocalDateTime getOrderDate(){ return createdAt; }
 
     public List<OrderItems> getItems(){
-
         // Returns a read-only list that allows reading but rejects modification.
         return Collections.unmodifiableList(new ArrayList<>(items));
     }
 
+    public List<Payment> getPayments() {
+        // Returns a read-only list that allows reading but rejects modification.
+        return Collections.unmodifiableList(new ArrayList<>(payments));
+    }
 
-
+//Methods
 
 //    will complete methods when product class is fully added
 
     public void addItem(Products product , int quantity){
-
+        if (!payments.isEmpty()) {
+            throw new IllegalStateException("Cannot modify order after payment");
+        }
         if (status == OrderStatus.COMPLETED || status == OrderStatus.CANCELLED) {
             throw new IllegalStateException("Cannot modify a completed or cancelled order.");
         }
@@ -86,7 +93,9 @@ public class Orders {
     }
 
     public void removeItem(int productId){
-
+        if (!payments.isEmpty()) {
+            throw new IllegalStateException("Cannot modify order after payment");
+        }
         if (status == OrderStatus.COMPLETED || status == OrderStatus.CANCELLED) {
             throw new IllegalStateException("Cannot modify a completed or cancelled order.");
         }
@@ -101,7 +110,9 @@ public class Orders {
     }
 
     public void updateQuantity(int productId,int newQuantity){
-
+        if (!payments.isEmpty()) {
+            throw new IllegalStateException("Cannot modify order after payment");
+        }
         if (status == OrderStatus.COMPLETED || status == OrderStatus.CANCELLED) {
             throw new IllegalStateException("Cannot modify a completed or cancelled order.");
         }
@@ -161,9 +172,14 @@ public class Orders {
                 if (newStatus!=OrderStatus.COMPLETED){
                     throw new IllegalStateException("You can't skip these status transitions.");
                 }
+
+                if (isFullyPaid()==false){
+                    throw new IllegalStateException("Payment status  not paid");
+                }
                 break;
 
             case COMPLETED:
+
                 throw new IllegalStateException("Completed order cannot be changed.");
 
             case CANCELLED:
@@ -173,5 +189,51 @@ public class Orders {
         status=newStatus;
     }
 
+
+    // Payment Link Methods
+
+    public void addPayment(Payment payment){
+        if (status==OrderStatus.COMPLETED){
+            throw new IllegalStateException("Order is completed already");
+        }
+        if (status==OrderStatus.CANCELLED){
+            throw new IllegalStateException("Order is cancelled already");
+        }
+        if (payment==null){
+            throw new IllegalArgumentException("Payment Not found");
+        }
+        if (payment.getStatus()!=PaymentStatus.PAID && payment.getStatus()!=PaymentStatus.FAILED){
+            throw new IllegalArgumentException("Payment must be paid or failed");
+        }
+        if (payment.getStatus()==PaymentStatus.PAID && payment.getAmount().compareTo(calculateRemainingAmount())>0){
+            throw new IllegalArgumentException("Payment exceeds remaining amount");
+        }
+        if (payments.contains(payment)) {
+            throw new IllegalArgumentException("Payment already exists");
+        }
+        payments.add(payment);
+    }
+
+    public BigDecimal calculatePaidAmount(){
+        BigDecimal amount=BigDecimal.ZERO;
+
+         for (Payment payment : payments){
+              if (payment.getStatus()==PaymentStatus.PAID){
+                 amount=amount.add(payment.getAmount());
+              }
+          }
+        return amount;
+    }
+
+    public BigDecimal calculateRemainingAmount(){
+        return calculateTotal().subtract(calculatePaidAmount());
+    }
+
+    public boolean isFullyPaid(){
+        if (calculateRemainingAmount().compareTo(BigDecimal.ZERO)==0){
+            return true;
+        }
+        return false;
+    }
 
 }
