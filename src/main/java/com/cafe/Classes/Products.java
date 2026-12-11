@@ -1,5 +1,8 @@
 package com.cafe.Classes;
 
+import javafx.fxml.FXML;
+import javafx.scene.image.Image;
+
 import java.math.BigDecimal;
 
 public class Products {
@@ -11,13 +14,15 @@ public class Products {
     private String description;
     private boolean isAvailable;
     private Category category;
+    private String imagePath;
 
 
-    public Products(String name, BigDecimal price , String description, Category category){
+    public Products(String name, BigDecimal price , String description, Category category,String imagePath){
         this.name=name;
         this.price=price;
         this.description=description;
         this.category=category;
+        this.imagePath = imagePath;
         isAvailable=true;
         productId=productNextId++;
     }
@@ -40,6 +45,9 @@ public class Products {
     public int getProductId() { return productId; }
 
     public String getDescription() { return description; }
+    public  String getImagePath(){
+        return imagePath;
+    }
 
     //Setters
     public void setName(String name){
@@ -60,6 +68,9 @@ public class Products {
 
     public void setAvailable(boolean isAvailable){
         this.isAvailable=isAvailable;
+    }
+    public void setImagePath(String imagePath){
+        this.imagePath = imagePath;
     }
 
 

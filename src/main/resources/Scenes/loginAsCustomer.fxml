@@ -23,5 +23,6 @@
       </TextField>
       <Label layoutX="222.0" layoutY="116.0" text="Phone number" />
       <Label fx:id="errorLabel" layoutX="142.0" layoutY="276.0" text="*No such account exists. make sure the information is correct." textFill="#f80000" visible="false" />
+      <Button layoutX="196.0" layoutY="263.0" mnemonicParsing="false" onAction="#backout" prefHeight="25.0" prefWidth="208.0" text="Exit" />
    </children>
 </AnchorPane>

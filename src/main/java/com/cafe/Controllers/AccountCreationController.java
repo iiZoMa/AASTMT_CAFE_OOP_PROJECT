@@ -189,4 +189,16 @@ public class AccountCreationController extends PrimaryController{
         }
     }
 
+    public void backout(ActionEvent e) throws IOException {
+        Node clickedbutton = (Node)e.getSource();
+        String buttonId = clickedbutton.getId();
+        FXMLLoader loader;
+        if("exitSelect".equals(buttonId)){
+            loader = new FXMLLoader(getClass().getResource("/Scenes/employeeSelection.fxml"));
+        }else{
+            loader = new FXMLLoader(getClass().getResource("/Scenes/accountCreationScene.fxml"));
+        }
+        switchScene(e,loader);
+    }
+
 }

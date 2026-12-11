@@ -35,4 +35,9 @@ public class AdminController extends PrimaryController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/inventory.fxml"));
         switchScene(e,loader);
     }
+    public void menuselect(ActionEvent e) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/adminMenu.fxml"));
+        switchScene(e,loader);
+    }
+
 }

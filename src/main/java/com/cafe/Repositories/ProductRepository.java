@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class ProductRepository {
-    private ArrayList<Products> products;
+
 
     public ProductRepository() {
         products = new ArrayList<>();

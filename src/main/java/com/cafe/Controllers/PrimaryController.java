@@ -15,9 +15,11 @@ import java.io.IOException;
 public class PrimaryController {
     Stage stage;
     Scene scene;
+    Scene previousScene;
     Parent root;
 
     public void switchScene(ActionEvent event, FXMLLoader loader) throws IOException {
+
         root = loader.load();
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);

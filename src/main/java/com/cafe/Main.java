@@ -2,6 +2,7 @@ package com.cafe;
 import com.cafe.Classes.IngredientMeasuringUnits;
 import com.cafe.Classes.IngredientType;
 import com.cafe.Classes.Ingredients;
+import com.cafe.Classes.Products;
 import com.cafe.Controllers.AppData;
 import com.cafe.Users.Admin;
 import com.cafe.Users.Cashier;
@@ -12,6 +13,7 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 
+import java.math.BigDecimal;
 import java.util.Collections;
 
 
@@ -39,6 +41,9 @@ public class Main extends Application{
                 new Ingredients("potato",1.1,42.0, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM),
                 new Ingredients("rice",1.0,145.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM)
                 );
+        Collections.addAll(AppData.products,
+                new Products("Chicken Shawerma",new BigDecimal(70.50)),"Syrian chicken shawerma with garlic sauce"
+                )
 
         mainStage.setScene(scene);
         mainStage.show();

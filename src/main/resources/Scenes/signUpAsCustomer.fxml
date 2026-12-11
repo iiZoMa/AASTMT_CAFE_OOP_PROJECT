@@ -34,5 +34,6 @@
          </cursor>
       </TextField>
       <Label fx:id="errorLabel" layoutX="51.0" layoutY="276.0" text="*Accounts with the same information exist. if you have an already existing account try logging in" textFill="#f80000" visible="false" />
+      <Button layoutX="210.0" layoutY="328.0" mnemonicParsing="false" onAction="#backout" prefHeight="25.0" prefWidth="189.0" text="Exit" />
    </children>
 </AnchorPane>

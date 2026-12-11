@@ -7,9 +7,12 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import com.cafe.Cells.inventoryItemCell;
 import javafx.scene.layout.AnchorPane;
+
+import java.io.IOException;
 
 public class InventoryController extends PrimaryController{
     //ingredient creation
@@ -143,6 +146,11 @@ public class InventoryController extends PrimaryController{
             AppData.ingredients.remove(ingredient);
             inventoryListView.refresh();
         }
+        }
+
+        public void backout(ActionEvent e) throws IOException {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/adminDashboard.fxml"));
+            switchScene(e,loader);
         }
     }
 
