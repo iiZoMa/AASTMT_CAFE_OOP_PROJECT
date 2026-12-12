@@ -1,11 +1,7 @@
 package com.cafe;
-import com.cafe.Classes.IngredientMeasuringUnits;
-import com.cafe.Classes.IngredientType;
-import com.cafe.Classes.Ingredients;
+import com.cafe.Classes.*;
 import com.cafe.Controllers.AppData;
-import com.cafe.Users.Admin;
-import com.cafe.Users.Cashier;
-import com.cafe.Users.Customer;
+import com.cafe.Users.*;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
 import javafx.application.Application;
