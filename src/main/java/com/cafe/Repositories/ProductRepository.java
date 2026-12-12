@@ -1,4 +1,4 @@
-package com.cafe.Repositories;
+/*package com.cafe.Repositories;
 
 import com.cafe.Classes.*;
 import com.cafe.Users.Admin;
@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class ProductRepository {
-    private ArrayList<Products> products;
 
     public ProductRepository() {
         products = new ArrayList<>();
@@ -41,7 +40,7 @@ public class ProductRepository {
         return null;
     }
 
-    public Products updateProduct(int productID, String name, BigDecimal price , String description, boolean isAvailable,Category category ){
+    public Products updateProduct(int productID, String name, BigDecimal price , String description, boolean isAvailable,foodCategory category ){
 
         for (int id=0; id <products.size();id++){
             if(products.get(id).getProductId()==productID){
@@ -56,4 +55,4 @@ public class ProductRepository {
         return null;
     }
 
-}
+}*/

@@ -97,15 +97,13 @@ public class AccountCreationController extends PrimaryController{
     }
 
     public void submitlogin(ActionEvent e) throws IOException {
-        String fname = firstNameField.getText();// these extract the information once the submit button is clicked
-        String lname = lastNameField1.getText();
         String phoneno= phoneNoField.getText();
         String pass = passwordField.getText();
         int index=0;
         boolean found=false;
 
         for(int i =0;i< customer.size();i++){
-            if(customer.get(i).getFirstName().equals(fname) && customer.get(i).getLastName().equals(lname) && customer.get(i).getPhone().equals(phoneno) && customer.get(i).getPassword().equals(pass) ){
+            if(customer.get(i).getPhone().equals(phoneno) && customer.get(i).getPassword().equals(pass) ){
                 found = true;
                 index = i;
             }
@@ -189,6 +187,18 @@ public class AccountCreationController extends PrimaryController{
         }else{
             errorLabel.setVisible(true);
         }
+    }
+
+    public void backout(ActionEvent e) throws IOException {
+        Node clickedbutton = (Node)e.getSource();
+        String buttonId = clickedbutton.getId();
+        FXMLLoader loader;
+        if("exitSelect".equals(buttonId)){
+            loader = new FXMLLoader(getClass().getResource("/Scenes/employeeSelection.fxml"));
+        }else{
+            loader = new FXMLLoader(getClass().getResource("/Scenes/accountCreationScene.fxml"));
+        }
+        switchScene(e,loader);
     }
 
 }
