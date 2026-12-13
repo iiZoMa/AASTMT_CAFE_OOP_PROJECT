@@ -5,11 +5,17 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
+import java.io.File;
 
 import javafx.event.ActionEvent;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 
 public class PrimaryController {
@@ -30,5 +36,24 @@ public class PrimaryController {
     public void giveError(String error,Label errorLabel){
         errorLabel.setText(error);
         errorLabel.setVisible(true);
+    }
+
+    public String pickAndSaveImage(ActionEvent e,String title) throws IOException {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle(title);
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Image Files","*.png","*.jpg","*.jpeg"));
+        Stage imageSelect = (Stage)((Node)e.getSource()).getScene().getWindow();
+        File selectedImage = fileChooser.showOpenDialog(stage);
+
+        Path uploadPath = Paths.get("uploaded_images");
+        if(!Files.exists(uploadPath)){
+            Files.createDirectories(uploadPath);
+        }
+
+        String fileName = System.currentTimeMillis()+"_"+ selectedImage.getName();
+        Path path = uploadPath.resolve(fileName);
+
+        Files.copy(selectedImage.toPath(), path , StandardCopyOption.REPLACE_EXISTING);
+        return "uploaded_images/"+fileName;
     }
 }
