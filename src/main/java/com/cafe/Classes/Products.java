@@ -4,10 +4,13 @@ import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Products {
     private final int productId;
     private static int productNextId = 1;
+    private List<Ingredients> ingredientsAssigned;
 
     private String name;
     private BigDecimal price;
@@ -26,6 +29,7 @@ public class Products {
         this.imagePath = imagePath;
         isAvailable=true;
         productId=productNextId++;
+        this.ingredientsAssigned = new ArrayList<>();
     }
 
     public boolean isAvailable() { return isAvailable; }
@@ -48,6 +52,10 @@ public class Products {
     public String getDescription() { return description; }
     public  String getImagePath(){
         return imagePath;
+    }
+
+    public List<Ingredients> getIngredientsAssigned(){
+        return ingredientsAssigned;
     }
 
     //Setters
@@ -75,4 +83,11 @@ public class Products {
     }
 
 
+    public void assignIngredient(Ingredients ingredient){
+        ingredientsAssigned.add(ingredient);
+    }
+
+    public void removeIngredient(Ingredients ingredient){
+        ingredientsAssigned.remove(ingredient);
+    }
 }

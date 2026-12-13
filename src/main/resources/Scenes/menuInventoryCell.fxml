@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<HBox fx:id="rootContainer" alignment="CENTER_LEFT" prefWidth="200.0" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+   </padding>
+   <children>
+      <Label fx:id="nameLabel" text="Label" />
+      <Label fx:id="categoryName" layoutX="18.0" layoutY="29.0" text="Label" textFill="#868080" />
+      <Label fx:id="subtractAmount" layoutX="36.0" layoutY="29.0" text="Label" textFill="#868080" />
+      <Region prefWidth="200.0" HBox.hgrow="ALWAYS" />
+      <Button fx:id="editItem" mnemonicParsing="false">
+         <graphic>
+            <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/editIcon.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <Button fx:id="removeItem" mnemonicParsing="false">
+         <graphic>
+            <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/deleteIcon.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+   </children>
+</HBox>
