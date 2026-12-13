@@ -13,20 +13,32 @@ public class Products {
     private BigDecimal price;
     private String description;
     private boolean isAvailable;
-    private Category category_;
     private String imagePath;
     private foodCategory category;
 
-
+    //  Create new Product
     public Products(String name, BigDecimal price , String description,foodCategory category,String imagePath){
         this.name=name;
         this.price=price;
         this.description=description;
         this.category=category;
         this.imagePath = imagePath;
-        isAvailable=true;
+        this.isAvailable=isAvailable;
         productId=productNextId++;
     }
+
+    // create object from product is already in Database
+    public Products(int productId, String name, BigDecimal price,
+                    String description, foodCategory category, String imagePath,boolean isAvailable) {
+        this.productId = productId;
+        this.name = name;
+        this.price = price;
+        this.description = description;
+        this.category = category;
+        this.imagePath = imagePath;
+        this.isAvailable = true;
+    }
+
 
     public boolean isAvailable() { return isAvailable; }
 
