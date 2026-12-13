@@ -1,4 +1,4 @@
-/*package com.cafe.Services;
+package com.cafe.Services;
 
 import com.cafe.Classes.*;
 import com.cafe.Repositories.*;
@@ -9,12 +9,11 @@ import java.util.ArrayList;
 
 public class MenuService {
     private ProductRepository productRepository;
-    private CategoryRepository categoryRepository;
+
     private final AuthorizationService auth = new AuthorizationService();
 
-    public MenuService(ProductRepository productRepository,CategoryRepository categoryRepository) {
+    public MenuService(ProductRepository productRepository) {
         this.productRepository = productRepository;
-        this.categoryRepository = categoryRepository;
     }
 
 
@@ -27,8 +26,8 @@ public class MenuService {
     public void addProduct(Admin admin,Products product){
       auth.checkAdmin(admin);
 
-      if (product.getCategory() == null || categoryRepository.getCategoryById(product.getCategory().getCategoryId()) == null) {
-            throw new IllegalArgumentException("Category does not exist");
+      if (product.getCategory() == null ) {
+            throw new IllegalArgumentException("Category cannot be null");
         }
 
         productRepository.addProduct(product);
@@ -39,7 +38,7 @@ public class MenuService {
        return productRepository.removeProduct(productId);
     }
 
-    public Products updateProduct(Admin admin, int productID, String name, BigDecimal price , String description, boolean isAvailable, Category category ){
+    public Products updateProduct(Admin admin, int productID, String name, BigDecimal price , String description, boolean isAvailable, foodCategory category ){
         auth.checkAdmin(admin);
         return productRepository.updateProduct(productID,name,price,description,isAvailable,category);
 
@@ -62,13 +61,13 @@ public class MenuService {
     }
 
 
-    public ArrayList<Products> getProductsByCategory(Category category){
+    public ArrayList<Products> getProductsByCategory(foodCategory category){
         ArrayList<Products> productsByCategory=new ArrayList<>();
         ArrayList<Products> products = productRepository.getALlProducts();
 
         for (int id=0;id< products.size();id++){
 
-            if (products.get(id).getCategory().getCategoryId()==category.getCategoryId()){
+            if (products.get(id).getCategory()==category){
                 productsByCategory.add(products.get(id));
             }
         }
@@ -76,4 +75,4 @@ public class MenuService {
     }
 
 
-}*/
+}

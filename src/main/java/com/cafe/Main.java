@@ -13,10 +13,13 @@ import javafx.scene.image.Image;
 import java.math.BigDecimal;
 import java.util.Collections;
 
+import com.cafe.Database.DatabaseConnection;
 
 
 public class Main extends Application{
-    @Override
+
+
+@Override
     public void start(Stage mainStage) throws Exception {// this will be our actual main
         Parent root = FXMLLoader.load(getClass().getResource("/Scenes/accountCreationScene.fxml"));
         Scene scene = new Scene(root);
