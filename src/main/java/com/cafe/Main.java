@@ -36,8 +36,8 @@ public class Main extends Application{
                 new Admin("mohammed","eid","1","password2")
                 );
         Collections.addAll(AppData.ingredients,
-                new Ingredients("potato",1.1,42.0, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM),
-                new Ingredients("rice",1.0,145.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM)
+                new Ingredients("potato",1.1,42.0, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM,42.0,true),
+                new Ingredients("rice",1.1,45.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM,23.0,true)
                 );
         Collections.addAll(AppData.products,
                 // SYRIANSANDWICHES (4 items so horizontal scrolling triggers)

@@ -1,8 +1,5 @@
 package com.cafe.Classes;
 
-import javafx.fxml.FXML;
-import javafx.scene.image.Image;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,13 +7,12 @@ import java.util.List;
 public class Products {
     private final int productId;
     private static int productNextId = 1;
-    private List<Ingredients> ingredientsAssigned;
+    private List<ProductIngredients> ingredientsAssigned;
 
     private String name;
     private BigDecimal price;
     private String description;
     private boolean isAvailable;
-    private Category category_;
     private String imagePath;
     private foodCategory category;
 
@@ -54,7 +50,7 @@ public class Products {
         return imagePath;
     }
 
-    public List<Ingredients> getIngredientsAssigned(){
+    public List<ProductIngredients> getIngredientsAssigned(){
         return ingredientsAssigned;
     }
 
@@ -83,11 +79,11 @@ public class Products {
     }
 
 
-    public void assignIngredient(Ingredients ingredient){
+    public void assignIngredient(ProductIngredients ingredient){
         ingredientsAssigned.add(ingredient);
     }
 
-    public void removeIngredient(Ingredients ingredient){
+    public void removeIngredient(ProductIngredients ingredient){
         ingredientsAssigned.remove(ingredient);
     }
 }

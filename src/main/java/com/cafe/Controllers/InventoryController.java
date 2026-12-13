@@ -13,6 +13,7 @@ import com.cafe.Cells.inventoryItemCell;
 import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 public class InventoryController extends PrimaryController{
     //ingredient creation
@@ -79,7 +80,7 @@ public class InventoryController extends PrimaryController{
     public void addIngredient(ActionEvent e){
         if(Ingredients.checkExistingingredient(ingredientCreateName.getText())){
             if(measuringUnitChoice != null && foodType.getValue() != null && maxValue!=null && minValue!=null){
-                AppData.ingredients.add(new Ingredients(ingredientCreateName.getText(),lowThreshold.getValue(),maxThreshold.getValue(),foodType.getValue(),measuringUnitChoice.getValue()));
+                //AppData.ingredients.add(new Ingredients(ingredientCreateName.getText(),new BigDecimal(lowThreshold.getValue())  ,new BigDecimal(maxThreshold.getValue()),foodType.getValue(),measuringUnitChoice.getValue(),new BigDecimal(editCurrentWeight.getValue()),response.getValue()));
                 resetForm(e);
             }else{
                 giveError("*All information is required.nothing can be left empty",errorLabel);
