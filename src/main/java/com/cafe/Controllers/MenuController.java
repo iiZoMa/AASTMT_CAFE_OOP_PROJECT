@@ -1,27 +1,70 @@
 package com.cafe.Controllers;
 
+import com.cafe.Cells.menuInventoryCellController;
+import com.cafe.Classes.Ingredients;
+import com.cafe.Classes.ProductIngredients;
 import com.cafe.Classes.Products;
 import com.cafe.Classes.foodCategory;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.Node;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import com.cafe.Controllers.AppData;
 import javafx.scene.layout.VBox;
 
+import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static com.cafe.Controllers.AppData.products;
 
-public class MenuController {
+public class MenuController extends PrimaryController{
     @FXML private VBox categoriesContainer;
+
+    private String imagePath;
+    @FXML private ImageView productImagePreview;
+
+    @FXML private ListView<ProductIngredients> assignedListView;
+    @FXML private ListView<Ingredients> inventoryListView;
+    @FXML private Label errorLabel,nullErrorLabel;
+    @FXML private AnchorPane assignIngredientPopup,addItemPopup;
+
+    @FXML private TextField productName;
+    @FXML private TextArea productDesc;
+    @FXML private Spinner<Double> productPrice;
+    @FXML private ChoiceBox<foodCategory> foodCategoryChoice;
+
+    SpinnerValueFactory<Double> price = new SpinnerValueFactory.DoubleSpinnerValueFactory(1.0,3000.0,1.0);
+
+    private ObservableList<ProductIngredients> assignedIngredients = FXCollections.observableArrayList();
+
 
     @FXML public void initialize() throws IOException {
         refreshMenuFrames();
+        inventoryListView.setItems(AppData.ingredients);
+        assignedListView.setItems(assignedIngredients);
+        assignedListView.setCellFactory(listView -> new menuInventoryCellController(this));
+
+        inventoryListView.setOnMouseClicked(event -> {
+            Ingredients selected = inventoryListView.getSelectionModel().getSelectedItem();
+            promptAndAssignIngredient(selected);
+            inventoryListView.getSelectionModel().clearSelection();
+
+        });
+
+    productPrice.setValueFactory(price);
+    foodCategoryChoice.getItems().setAll(foodCategory.values());
     }
     public void refreshMenuFrames() throws IOException {
         categoriesContainer.getChildren().clear();
@@ -82,10 +125,107 @@ public class MenuController {
 
     }
 
+    @FXML public void chooseImage(ActionEvent e) throws IOException {
+        String path = pickAndSaveImage(e,"Choose an image");
+        imagePath = path;
+        productImagePreview.setImage(new Image(new File(path).toURI().toString()));
+    }
 
+    public void promptAndAssignIngredient(Ingredients selectedIngredient){
+        for(int i =0;i<assignedIngredients.size();i++){
+            if(assignedIngredients.get(i).getIngredient().equals(selectedIngredient)){
+                giveError("ingredient already assigned!",errorLabel);
+                return;
+            }
+        }
 
+        TextInputDialog dialog = new TextInputDialog("1.0");
+        dialog.setTitle("Assign Ingredient");
+        dialog.setHeaderText("Ingredient: "+selectedIngredient.getName()+"\nMeasuring Unit: "+selectedIngredient.getUnit());
+        dialog.setContentText("Enter the subtract amount per order");
+        Optional<String> response = dialog.showAndWait();
+        response.ifPresent(input->{
+            double amount = Double.parseDouble(input.trim());
+            if(amount>0){
+                assignedIngredients.add(new ProductIngredients(selectedIngredient,amount));
+            }else{
+                giveError("Subtract amount must be above 0!",errorLabel);
+            }
+        });
+    }
 
+    public void editSubtractAmount(ActionEvent e,ProductIngredients selectedIngredient){
+        TextInputDialog dialog = new TextInputDialog(String.valueOf(selectedIngredient.getSubtractAmount()));
+        dialog.setTitle("Edit subtract amount");
+        dialog.setHeaderText("Ingredient: "+selectedIngredient.getIngredient().getName()+"\nMeasuring Unit: "+selectedIngredient.getIngredient());
+        dialog.setContentText("Edit the subtract amount per order");
+        Optional<String> response = dialog.showAndWait();
+        response.ifPresent(input->{
+            double amount = Double.parseDouble(input.trim());
+            if(amount>0){
+                selectedIngredient.setSubtractAmount(amount);
+            }else{
+                giveError("Subtract amount must be above 0!",errorLabel);
+            }
+        });
+        assignedListView.refresh();
+    }
 
+    public void unassignIngredient(ActionEvent e,ProductIngredients selectedIngredient){
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Unassign Ingredient");
+        alert.setHeaderText("You are about to remove "+selectedIngredient.getIngredient().getName()+" from this product.");
+        alert.setContentText("Proceed?");
+        if(alert.showAndWait().get() == ButtonType.OK){
+            assignedIngredients.remove(selectedIngredient);
+            assignedListView.refresh();
+        }
+    }
 
+    public void exit(ActionEvent e){
+        Node clickedbutton = (Node)e.getSource();
+        String buttonId = clickedbutton.getId();
+        if("backoutSub".equals(buttonId)){
+            assignIngredientPopup.setVisible(false);
+        }else if("backoutAdd".equals(buttonId)){
+            addItemPopup.setVisible(false);
+            resetForm();
+        }
+        assignIngredientPopup.setVisible(false);
+    }
 
+    public void openPopup(ActionEvent e){
+        Node clickedbutton = (Node)e.getSource();
+        String buttonId = clickedbutton.getId();
+        if("openAssign".equals(buttonId)){
+            assignIngredientPopup.setVisible(true);
+        }else if("openAdd".equals(buttonId)){
+            addItemPopup.setVisible(true);
+        }
+    }
+
+    public void submitProduct(ActionEvent e) throws IOException {
+        if(productName.getText()!="" && productDesc.getText() !="" && imagePath!=null &&productPrice.getValue()!=null&&!assignedIngredients.isEmpty()&&foodCategoryChoice.getValue()!=null){
+            Products newProduct = new Products(productName.getText(),new BigDecimal(productPrice.getValue()),productDesc.getText(),foodCategoryChoice.getValue(),imagePath);
+            newProduct.getIngredientsAssigned().addAll(assignedIngredients);
+            products.add(newProduct);
+            refreshMenuFrames();
+            resetForm();
+        }else{
+            giveError("Everything is required!",nullErrorLabel);
+        }
+    }
+
+    public void resetForm(){
+        productName.setText("");
+        productDesc.setText("");
+        price.setValue(1.0);
+        productImagePreview.setImage(new Image(getClass().getResourceAsStream("/images/addImageIcon.png")));
+        foodCategoryChoice.setValue(null);
+        imagePath = null;
+        assignedIngredients.clear();
+        assignedListView.refresh();
+        addItemPopup.setVisible(false);
+        assignIngredientPopup.setVisible(false);
+    }
 }

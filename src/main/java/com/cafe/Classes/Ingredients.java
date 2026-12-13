@@ -2,6 +2,8 @@ package com.cafe.Classes;
 
 import com.cafe.Controllers.AppData;
 
+import java.math.BigDecimal;
+
 import static com.cafe.Controllers.AppData.ingredients;
 
 public class Ingredients {
@@ -10,16 +12,20 @@ public class Ingredients {
     private String name;
     private double lowThresHold;
     private double maxThresHold;
+    private double currentWeight;
     private IngredientType type;
     private IngredientMeasuringUnits unit;
+    private boolean isAvailable;
 
 
-    public Ingredients(String name, double lowThresHold,double maxThresHold,IngredientType type,IngredientMeasuringUnits unit){
+    public Ingredients(String name,double lowThresHold,double maxThresHold,IngredientType type,IngredientMeasuringUnits unit,double currentWeight,boolean isAvailable){
         this.name = name;
         this.lowThresHold = lowThresHold;
         this.maxThresHold = maxThresHold;
         this.type = type;
         this.unit = unit;
+        this.currentWeight = currentWeight;
+        this.isAvailable = isAvailable;
         this.id = globalid;
         globalid++;
     }
@@ -27,12 +33,14 @@ public class Ingredients {
         return this.name;
     }
 
-    public double getLowThresHold(){
-        return this.lowThresHold;
+    public double getLowThresHold() {
+        return lowThresHold;
     }
-    public double getMaxThresHold(){
-        return this.maxThresHold;
+
+    public double getMaxThresHold() {
+        return maxThresHold;
     }
+
     public IngredientMeasuringUnits getUnit(){
         return this.unit;
     }
@@ -40,12 +48,26 @@ public class Ingredients {
         return this.type;
     }
 
-    public void setLowThresHold(double value){
-        this.lowThresHold = value;
+    public double getCurrentWeight() {
+        return currentWeight;
     }
-    public void setMaxThresHold(double value){
-        this.maxThresHold = value;
+
+    public boolean isAvailable() {
+        return isAvailable;
     }
+
+    public void setLowThresHold(double lowThresHold) {
+        this.lowThresHold = lowThresHold;
+    }
+
+    public void setMaxThresHold(double maxThresHold) {
+        this.maxThresHold = maxThresHold;
+    }
+
+    public void setCurrentWeight(double currentWeight) {
+        this.currentWeight = currentWeight;
+    }
+
     public void setName(String name){
         this.name = name;
     }
@@ -54,6 +76,10 @@ public class Ingredients {
     }
     public void setUnit(IngredientMeasuringUnits unit){
         this.unit = unit;
+    }
+
+    public void setAvailable(boolean available) {
+        isAvailable = available;
     }
 
 
@@ -66,4 +92,8 @@ public class Ingredients {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return name + " (" + type +") ";
+    }
 }

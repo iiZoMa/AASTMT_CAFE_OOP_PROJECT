@@ -1,32 +1,45 @@
 package com.cafe.Classes;
 
-import javafx.fxml.FXML;
-import javafx.scene.image.Image;
-
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Products {
     private final int productId;
     private static int productNextId = 1;
+    private List<ProductIngredients> ingredientsAssigned;
 
     private String name;
     private BigDecimal price;
     private String description;
     private boolean isAvailable;
-    private Category category_;
     private String imagePath;
     private foodCategory category;
 
-
+    //  Create new Product
     public Products(String name, BigDecimal price , String description,foodCategory category,String imagePath){
         this.name=name;
         this.price=price;
         this.description=description;
         this.category=category;
         this.imagePath = imagePath;
-        isAvailable=true;
+        this.isAvailable=isAvailable;
         productId=productNextId++;
+        this.ingredientsAssigned = new ArrayList<>();
     }
+
+    // create object from product is already in Database
+    public Products(int productId, String name, BigDecimal price,
+                    String description, foodCategory category, String imagePath,boolean isAvailable) {
+        this.productId = productId;
+        this.name = name;
+        this.price = price;
+        this.description = description;
+        this.category = category;
+        this.imagePath = imagePath;
+        this.isAvailable = true;
+    }
+
 
     public boolean isAvailable() { return isAvailable; }
 
@@ -48,6 +61,10 @@ public class Products {
     public String getDescription() { return description; }
     public  String getImagePath(){
         return imagePath;
+    }
+
+    public List<ProductIngredients> getIngredientsAssigned(){
+        return ingredientsAssigned;
     }
 
     //Setters
@@ -75,4 +92,11 @@ public class Products {
     }
 
 
+    public void assignIngredient(ProductIngredients ingredient){
+        ingredientsAssigned.add(ingredient);
+    }
+
+    public void removeIngredient(ProductIngredients ingredient){
+        ingredientsAssigned.remove(ingredient);
+    }
 }

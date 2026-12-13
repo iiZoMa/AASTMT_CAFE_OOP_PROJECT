@@ -11,10 +11,13 @@ import javafx.scene.image.Image;
 import java.math.BigDecimal;
 import java.util.Collections;
 
+import com.cafe.Database.DatabaseConnection;
 
 
 public class Main extends Application{
-    @Override
+
+
+@Override
     public void start(Stage mainStage) throws Exception {// this will be our actual main
         Parent root = FXMLLoader.load(getClass().getResource("/Scenes/accountCreationScene.fxml"));
         Scene scene = new Scene(root);
@@ -34,8 +37,8 @@ public class Main extends Application{
                 new Admin("mohammed","eid","1","password2")
                 );
         Collections.addAll(AppData.ingredients,
-                new Ingredients("potato",1.1,42.0, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM),
-                new Ingredients("rice",1.0,145.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM)
+                new Ingredients("potato",1.1,42.0, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM,42.0,true),
+                new Ingredients("rice",1.1,45.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM,23.0,true)
                 );
         Collections.addAll(AppData.products,
                 // SYRIANSANDWICHES (4 items so horizontal scrolling triggers)
