@@ -1,14 +1,15 @@
 package com.cafe.Classes;
 
 import com.cafe.Controllers.AppData;
+import com.cafe.Repositories.BaseRepository;
 
 import java.math.BigDecimal;
 
 import static com.cafe.Controllers.AppData.ingredients;
 
-public class Ingredients {
-    private int id;
-    private static int globalid=0;
+public class Ingredients  {
+    private int ingredient_id;
+
     private String name;
     private double lowThresHold;
     private double maxThresHold;
@@ -18,7 +19,8 @@ public class Ingredients {
     private boolean isAvailable;
 
 
-    public Ingredients(String name,double lowThresHold,double maxThresHold,IngredientType type,IngredientMeasuringUnits unit,double currentWeight,boolean isAvailable){
+
+    public Ingredients(String name, double lowThresHold, double maxThresHold, IngredientType type, IngredientMeasuringUnits unit, double currentWeight, boolean isAvailable){
         this.name = name;
         this.lowThresHold = lowThresHold;
         this.maxThresHold = maxThresHold;
@@ -26,9 +28,23 @@ public class Ingredients {
         this.unit = unit;
         this.currentWeight = currentWeight;
         this.isAvailable = isAvailable;
-        this.id = globalid;
-        globalid++;
+
+
     }
+
+    public Ingredients(int ingredient_id, String name, double lowThresHold, double maxThresHold, double currentWeight, IngredientType type, IngredientMeasuringUnits unit, boolean isAvailable) {
+        this.ingredient_id = ingredient_id;
+        this.name = name;
+        this.lowThresHold = lowThresHold;
+        this.maxThresHold = maxThresHold;
+        this.currentWeight = currentWeight;
+        this.type = type;
+        this.unit = unit;
+        this.isAvailable = isAvailable;
+    }
+
+//getters
+    public int getIngredient_id() { return ingredient_id; }
     public String getName(){
         return this.name;
     }
@@ -56,6 +72,10 @@ public class Ingredients {
         return isAvailable;
     }
 
+//setters
+    public void setIngredientId(int ingredientId) {
+        this.ingredient_id = ingredientId;
+    }
     public void setLowThresHold(double lowThresHold) {
         this.lowThresHold = lowThresHold;
     }

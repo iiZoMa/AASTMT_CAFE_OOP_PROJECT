@@ -5,6 +5,9 @@ import com.cafe.Classes.Ingredients;
 import com.cafe.Classes.ProductIngredients;
 import com.cafe.Classes.Products;
 import com.cafe.Classes.foodCategory;
+import com.cafe.Repositories.ProductRepository;
+import com.cafe.Services.MenuService;
+import com.cafe.Users.Admin;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -26,6 +29,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.sql.SQLException;
 
 import static com.cafe.Controllers.AppData.products;
 
@@ -48,9 +52,21 @@ public class MenuController extends PrimaryController{
     SpinnerValueFactory<Double> price = new SpinnerValueFactory.DoubleSpinnerValueFactory(1.0,3000.0,1.0);
 
     private ObservableList<ProductIngredients> assignedIngredients = FXCollections.observableArrayList();
-
+    Admin admin;
+    MenuService menuService;
 
     @FXML public void initialize() throws IOException {
+        admin = (Admin) AppData.currentuser;
+
+        try {
+            ProductRepository productRepository = new ProductRepository();
+            menuService = new MenuService(productRepository);
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to initialize MenuController", e);
+        }
+        products.setAll(menuService.getAllProducts());
+
         refreshMenuFrames();
         inventoryListView.setItems(AppData.ingredients);
         assignedListView.setItems(assignedIngredients);
@@ -208,6 +224,7 @@ public class MenuController extends PrimaryController{
         if(productName.getText()!="" && productDesc.getText() !="" && imagePath!=null &&productPrice.getValue()!=null&&!assignedIngredients.isEmpty()&&foodCategoryChoice.getValue()!=null){
             Products newProduct = new Products(productName.getText(),new BigDecimal(productPrice.getValue()),productDesc.getText(),foodCategoryChoice.getValue(),imagePath);
             newProduct.getIngredientsAssigned().addAll(assignedIngredients);
+            menuService.addProduct(admin, newProduct);
             products.add(newProduct);
             refreshMenuFrames();
             resetForm();
