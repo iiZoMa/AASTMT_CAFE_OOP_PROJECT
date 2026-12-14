@@ -16,7 +16,7 @@ public class adminMenuItemFrameCellController {
 
     public void setData(Products product,MenuController controller){
         nameLabel.setText(product.getName());
-        priceLabel.setText(product.getPrice()+" EGP");
+        priceLabel.setText(String.format("%.2f EGP", product.getPrice()));
 
         String path = product.getImagePath();
         if (path != null && !path.isEmpty()) {
@@ -28,7 +28,7 @@ public class adminMenuItemFrameCellController {
             }
         }
 
-        //editButton.setOnAction(event -> controller.openEditPop(product);
+        editButton.setOnAction(event -> controller.openEditPop(product));
 
     }
 

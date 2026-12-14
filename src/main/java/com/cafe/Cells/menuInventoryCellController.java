@@ -54,4 +54,5 @@ public class menuInventoryCellController extends ListCell<ProductIngredients> {
             removeItem.setOnAction(e -> controller.unassignIngredient(e, ingredients));
         }
     }
+
 }
