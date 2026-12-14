@@ -3,6 +3,7 @@ package com.cafe.Controllers;
 import com.cafe.Users.Customer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -10,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 
 import java.io.IOException;
+
 
 public class CustomerController extends PrimaryController {
     @FXML
@@ -35,6 +37,16 @@ public class CustomerController extends PrimaryController {
         }
 
 
+    }
+
+    public void accessOptions(ActionEvent e) throws IOException {
+        Node clickedButton = (Node)e.getSource();
+        String buttonId = clickedButton.getId();
+        FXMLLoader loader;
+        if("menuAccess".equals(buttonId)){
+            loader = new FXMLLoader(getClass().getResource("/Scenes/cashierMenuOrders.fxml"));
+            switchScene(e,loader);
+        }
     }
 
 }
