@@ -13,7 +13,7 @@
       <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
    </padding>
    <children>
-      <ImageView fx:id="productImage" fitHeight="120.0" fitWidth="176.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="productImage" fitHeight="120.0" fitWidth="176.0" pickOnBounds="true" />
       <HBox alignment="BOTTOM_LEFT">
          <children>
             <VBox minWidth="-Infinity" spacing="4.0">
