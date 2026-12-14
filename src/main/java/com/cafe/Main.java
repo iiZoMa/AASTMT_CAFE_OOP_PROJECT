@@ -55,7 +55,7 @@ public class Main extends Application{
                 new Products("Strawberry Juice", new BigDecimal("30.00"), "Chilled fresh strawberry blend", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png"),
                 new Products("Lemon Mint", new BigDecimal("22.50"), "Iced lemon juice blended with fresh mint leaves", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png")
         );
-
+        mainStage.setResizable(false);
         mainStage.setScene(scene);
         mainStage.show();
     }
