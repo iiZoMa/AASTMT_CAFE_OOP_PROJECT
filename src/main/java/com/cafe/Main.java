@@ -27,6 +27,13 @@ public class Main extends Application{
     }finally {
         ingredientRepository.close();
     }
+// this is loading for Users from Database
+    UserRepository userRepository=new UserRepository();
+    try {
+       userRepository.getAllUsers();
+    }finally {
+        userRepository.close();
+    }
 
         Parent root = FXMLLoader.load(getClass().getResource("/Scenes/accountCreationScene.fxml"));
         Scene scene = new Scene(root);

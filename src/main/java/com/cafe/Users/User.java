@@ -2,13 +2,21 @@ package com.cafe.Users;
 
 public abstract class User {
 
-
+    private int userId;
     private String firstName;
     private String lastName;
     private String password;
     private String phone;
     private String role;
 
+    protected User(int userId,String firstName, String lastName, String phone, String password,String role) {
+        this.userId = userId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.phone = phone;
+        this.password = password;
+        this.role = role;
+    }
     protected User(String firstName, String lastName, String phone, String password,String role) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -42,7 +50,10 @@ public abstract class User {
     public String getPhone() {
         return phone;
     }
-    public String getPassword(){return password;};
+
+    public String getPassword(){return password;}
+
+    public int getUserId() { return userId; }
 
     // Setters
     public void setFirstName(String firstName) {
@@ -61,4 +72,5 @@ public abstract class User {
         this.phone = phone;
     }
 
+    public void setUserId(int userId) { this.userId = userId; }
 }
