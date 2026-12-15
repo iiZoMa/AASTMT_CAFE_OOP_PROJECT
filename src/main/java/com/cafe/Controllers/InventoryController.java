@@ -3,6 +3,7 @@ package com.cafe.Controllers;
 import com.cafe.Classes.IngredientMeasuringUnits;
 import com.cafe.Classes.IngredientType;
 import com.cafe.Classes.Ingredients;
+import com.cafe.Repositories.IngredientRepository;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -14,6 +15,7 @@ import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 
 public class InventoryController extends PrimaryController{
     //ingredient creation
@@ -81,15 +83,37 @@ public class InventoryController extends PrimaryController{
         if(Ingredients.checkExistingingredient(ingredientCreateName.getText())){
             if(measuringUnitChoice != null && foodType.getValue() != null && maxValue!=null && minValue!=null){
                 //AppData.ingredients.add(new Ingredients(ingredientCreateName.getText(),new BigDecimal(lowThreshold.getValue())  ,new BigDecimal(maxThreshold.getValue()),foodType.getValue(),measuringUnitChoice.getValue(),new BigDecimal(editCurrentWeight.getValue()),response.getValue()));
-                resetForm(e);
+                Ingredients ingredient = new Ingredients(
+                        ingredientCreateName.getText(),
+                        lowThreshold.getValue(),
+                        maxThreshold.getValue(),
+                        foodType.getValue(),
+                        measuringUnitChoice.getValue(),
+                        0.0,
+                        true
+                );
+
+                IngredientRepository ingredientRepository = null;
+                try {
+                    ingredientRepository = new IngredientRepository();
+                    ingredientRepository.addIngredient(ingredient);
+                    AppData.ingredients.add(ingredient);
+
+                    resetForm(e);
+                } catch (SQLException ex) {
+                    throw new RuntimeException(ex);
+                } finally {
+                    if (ingredientRepository != null) {
+                        ingredientRepository.close();
+                    }
+                }
+
             }else{
                 giveError("*All information is required.nothing can be left empty",errorLabel);
             }
-
         }else{
             giveError("*there is already an existing ingriedient",errorLabel);
         }
-
     }
 
     public void addIngredientButton(ActionEvent e){

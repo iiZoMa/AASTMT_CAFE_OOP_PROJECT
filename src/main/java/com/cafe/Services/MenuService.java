@@ -38,24 +38,9 @@ public class MenuService {
        return productRepository.removeProduct(productId);
     }
 
-    public Products updateProduct(Admin admin, int productID,
-                                  String name, BigDecimal price, String description,
-                                  boolean isAvailable, foodCategory category) {
+    public Products updateProduct(Admin admin,Products product) {
 
         auth.checkAdmin(admin);
-
-        Products product = productRepository.getProductById(productID);
-
-        if (product == null) {
-            return null;
-        }
-
-        product.setName(name);
-        product.setPrice(price);
-        product.setDescription(description);
-        product.setAvailable(isAvailable);
-        product.setCategory(category);
-
         return productRepository.updateProduct(product);
     }
 

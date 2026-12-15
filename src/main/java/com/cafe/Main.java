@@ -9,7 +9,7 @@ import javafx.scene.*;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
-
+import com.cafe.Repositories.*;
 import java.math.BigDecimal;
 import java.util.Collections;
 
@@ -21,6 +21,13 @@ public class Main extends Application{
 
 @Override
     public void start(Stage mainStage) throws Exception {// this will be our actual main
+    IngredientRepository ingredientRepository=new IngredientRepository();
+    try {
+        AppData.ingredients.setAll(ingredientRepository.getAllIngredients());
+    }finally {
+        ingredientRepository.close();
+    }
+
         Parent root = FXMLLoader.load(getClass().getResource("/Scenes/accountCreationScene.fxml"));
         Scene scene = new Scene(root);
         mainStage.setTitle("AASTMT CAFE APP");// the title for the window
@@ -38,10 +45,10 @@ public class Main extends Application{
         Collections.addAll(AppData.admin,
                 new Admin("mohammed","eid","1","password2")
                 );
-        Collections.addAll(AppData.ingredients,
-                new Ingredients("potato",1.1,42.0, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM,42.0,true),
-                new Ingredients("rice",1.1,45.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM,23.0,true)
-                );
+//        Collections.addAll(AppData.ingredients,
+//                new Ingredients("potato",1.1,42.0, IngredientType.FRESHPRODUCE, IngredientMeasuringUnits.KILOGRAM,42.0,true),
+//                new Ingredients("rice",1.1,45.0,IngredientType.FRESHPRODUCE,IngredientMeasuringUnits.GRAM,23.0,true)
+//                );
         Collections.addAll(AppData.products,
                 // SYRIANSANDWICHES (4 items so horizontal scrolling triggers)
                 new Products("Chicken Shawerma", new BigDecimal("70.50"), "Syrian chicken shawerma with garlic sauce", foodCategory.SYRIANSANDWICHES, "/images/shawermaPhoto.png"),

@@ -38,6 +38,7 @@ public class Products {
         this.category = category;
         this.imagePath = imagePath;
         this.isAvailable = isAvailable;
+        this.ingredientsAssigned = new ArrayList<>();
     }
 
 

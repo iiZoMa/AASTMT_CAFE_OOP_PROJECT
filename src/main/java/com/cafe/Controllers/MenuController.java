@@ -336,7 +336,7 @@ public class MenuController extends PrimaryController{
             }
         }
 
-
+        editAssignedList.clear();
         for(int i = 0;i<product.getIngredientsAssigned().size();i++){
             editAssignedList.add(new ProductIngredients(product.getIngredientsAssigned().get(i).getIngredient(),product.getIngredientsAssigned().get(i).getSubtractAmount()));
         }
@@ -352,6 +352,7 @@ public class MenuController extends PrimaryController{
             current.getIngredientsAssigned().clear();
             current.getIngredientsAssigned().addAll(editAssignedList);
 
+            menuService.updateProduct(admin,current);
 
             refreshMenuFrames();
             resetForm();
@@ -367,10 +368,20 @@ public class MenuController extends PrimaryController{
         alert.setContentText("Are you sure of this decision?");
 
         if(alert.showAndWait().get() == ButtonType.OK){
-            products.remove(current);
-            current = null;
-            refreshMenuFrames();
-            resetForm();
+            boolean isDeleted=menuService.removeProduct(admin, current.getProductId());
+            if (isDeleted){
+                products.remove(current);
+                current = null;
+                refreshMenuFrames();
+                resetForm();
+            }else {
+                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                errorAlert.setTitle("Delete Failed");
+                errorAlert.setHeaderText("Failed to delete product");
+                errorAlert.setContentText("Something went wrong. Please try again.");
+                errorAlert.showAndWait();
+            }
+
         }
     }
 
