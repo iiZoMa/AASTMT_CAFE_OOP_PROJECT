@@ -49,7 +49,7 @@
                 <version>0.0.8</version>
                 <configuration>
                     <!-- Update this if your Main class is inside a package (e.g., com.hazem.Main) -->
-                    <mainClass>Main</mainClass>
+                    <mainClass>com.cafe.Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>

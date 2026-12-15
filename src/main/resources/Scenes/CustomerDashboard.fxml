@@ -1,21 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.Cursor?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Line?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.CustomerController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #f3f6fa;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.CustomerController">
    <children>
-      <Label fx:id="nameLabel" layoutX="25.0" layoutY="26.0" text="Hello user" />
-      <Button fx:id="menuAccess" layoutX="381.0" layoutY="22.0" mnemonicParsing="false" onAction="#accessOptions" text="MENU" />
-      <Button layoutX="439.0" layoutY="22.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="67.0" text="HISTORY" />
-      <Line endX="499.0" layoutX="101.0" layoutY="59.0" startX="-100.0" />
-      <Label alignment="CENTER" layoutX="273.0" layoutY="74.0" prefHeight="17.0" prefWidth="54.0" text="MENU" />
-      <Button fx:id="signoutButton" layoutX="519.0" layoutY="22.0" mnemonicParsing="false" onAction="#signout" prefHeight="25.0" prefWidth="67.0" text="SIGNOUT">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor></Button>
+      <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" spacing="8.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: white; -fx-border-color: transparent transparent #e5eaf0 transparent;">
+               <padding>
+                  <Insets bottom="12.0" left="18.0" right="18.0" top="12.0" />
+               </padding>
+               <children>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label fx:id="nameLabel" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #243247;" text="Hello user" />
+                        <Label style="-fx-font-size: 10px; -fx-text-fill: #78879a;" text="GOOD FOOD, GOOD MOOD" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="menuAccess" mnemonicParsing="false" onAction="#accessOptions" style="-fx-background-color: #287a63; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7;" text="MENU" />
+                  <Button mnemonicParsing="false" prefHeight="30.0" text="HISTORY" />
+                  <Button fx:id="signoutButton" mnemonicParsing="false" onAction="#signout" style="-fx-text-fill: #a14848;" text="SIGN OUT">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+            </HBox>
+            <VBox alignment="CENTER" spacing="10.0" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="10.0" left="18.0" right="18.0" top="8.0" />
+               </padding>
+               <children>
+                  <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #287a63;" text="AASTMT CAFE" />
+                  <Label style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #243247;" text="Your next favorite is waiting" />
+                  <Label style="-fx-font-size: 12px; -fx-text-fill: #78879a;" text="A few picks from our menu, made fresh for you." />
+                  <HBox fx:id="featuredProducts" alignment="CENTER" spacing="12.0" />
+                  <Button mnemonicParsing="false" onAction="#accessOptions" style="-fx-background-color: #287a63; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 22 9 22;" text="EXPLORE THE MENU" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
    </children>
 </AnchorPane>
