@@ -19,6 +19,13 @@ public class CustomerController extends PrimaryController {
     @FXML
     private Button signoutButton;
 
+    @FXML
+    public void initialize() {
+        if (AppData.currentuser != null) {
+            displayName(AppData.currentuser.getFirstName());
+        }
+    }
+
     public void displayName(String name){
         nameLabel.setText("Hello " + name);
     }
@@ -44,7 +51,7 @@ public class CustomerController extends PrimaryController {
         String buttonId = clickedButton.getId();
         FXMLLoader loader;
         if("menuAccess".equals(buttonId)){
-            loader = new FXMLLoader(getClass().getResource("/Scenes/cashierMenuOrders.fxml"));
+            loader = new FXMLLoader(getClass().getResource("/Scenes/CustomerMenu.fxml"));
             switchScene(e,loader);
         }
     }

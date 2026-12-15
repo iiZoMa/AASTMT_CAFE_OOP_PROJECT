@@ -65,7 +65,8 @@ public class AccountCreationController extends PrimaryController{
             int index = Customer.getGlobalId();
             customer.add(new Customer(fname,lname,phoneno,pass));// creates a new user and adds it to the list
 
-            User currentuser = customer.get(index);
+            AppData.currentuser = customer.get(index);
+            User currentuser = AppData.currentuser;
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/CustomerDashboard.fxml"));
             root = loader.load();
 

@@ -23,8 +23,11 @@ public class Orders {
 
     public Orders(Customer customer , Cashier cashier , OrderMethod method , String notes ){
         // check null statment
-        if (customer == null || cashier == null || method == null) {
-            throw new IllegalArgumentException("Customer, cashier and method cannot be null");
+        if (customer == null || method == null) {
+            throw new IllegalArgumentException("Customer and method cannot be null");
+        }
+        if (method == OrderMethod.CASHIER && cashier == null) {
+            throw new IllegalArgumentException("Cashier cannot be null for cashier orders");
         }
 
         this.status=OrderStatus.PENDING;
@@ -37,6 +40,10 @@ public class Orders {
         this.items=new ArrayList<>();
         this.payments=new ArrayList<>();
         globalID++;
+    }
+
+    public Orders(Customer customer, OrderMethod method, String notes) {
+        this(customer, null, method, notes);
     }
 //Getters
     public Customer getCustomer(){ return customer; }
