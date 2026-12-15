@@ -38,19 +38,34 @@ public class MenuService {
        return productRepository.removeProduct(productId);
     }
 
-    public Products updateProduct(Admin admin, int productID, String name, BigDecimal price , String description, boolean isAvailable, foodCategory category ){
-        auth.checkAdmin(admin);
-        return productRepository.updateProduct(productID,name,price,description,isAvailable,category);
+    public Products updateProduct(Admin admin, int productID,
+                                  String name, BigDecimal price, String description,
+                                  boolean isAvailable, foodCategory category) {
 
+        auth.checkAdmin(admin);
+
+        Products product = productRepository.getProductById(productID);
+
+        if (product == null) {
+            return null;
+        }
+
+        product.setName(name);
+        product.setPrice(price);
+        product.setDescription(description);
+        product.setAvailable(isAvailable);
+        product.setCategory(category);
+
+        return productRepository.updateProduct(product);
     }
 
     public ArrayList<Products> getAllProducts(){
-        return productRepository.getALlProducts();
+        return productRepository.getALLProducts();
     }
 
     public ArrayList<Products> getAvailableProducts(){
         ArrayList<Products> availableProducts=new ArrayList<>();
-        ArrayList<Products> products = productRepository.getALlProducts();
+        ArrayList<Products> products = productRepository.getALLProducts();
 
         for (int id=0;id<products.size();id++){
             if (products.get(id).isAvailable()) {
@@ -63,7 +78,7 @@ public class MenuService {
 
     public ArrayList<Products> getProductsByCategory(foodCategory category){
         ArrayList<Products> productsByCategory=new ArrayList<>();
-        ArrayList<Products> products = productRepository.getALlProducts();
+        ArrayList<Products> products = productRepository.getALLProducts();
 
         for (int id=0;id< products.size();id++){
 

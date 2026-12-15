@@ -59,7 +59,7 @@ public class Main extends Application{
     mainStage.setResizable(false);
     }
     public static void main(String[] args) {
-
+        
         launch(args);
     }
     }

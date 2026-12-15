@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Products {
-    private final int productId;
-    private static int productNextId = 1;
+    private  int productId;
+//    private static int productNextId = 1;
     private List<ProductIngredients> ingredientsAssigned;
 
     private String name;
@@ -23,8 +23,8 @@ public class Products {
         this.description=description;
         this.category=category;
         this.imagePath = imagePath;
-        this.isAvailable=isAvailable;
-        productId=productNextId++;
+        this.isAvailable=true;
+//        productId=productNextId++;
         this.ingredientsAssigned = new ArrayList<>();
     }
 
@@ -37,7 +37,7 @@ public class Products {
         this.description = description;
         this.category = category;
         this.imagePath = imagePath;
-        this.isAvailable = true;
+        this.isAvailable = isAvailable;
     }
 
 
@@ -68,6 +68,9 @@ public class Products {
     }
 
     //Setters
+
+    public void setProductId(int productId) { this.productId = productId; }
+
     public void setName(String name){
         this.name=name;
     }
