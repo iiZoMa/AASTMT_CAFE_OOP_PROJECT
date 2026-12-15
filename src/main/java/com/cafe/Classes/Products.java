@@ -99,4 +99,5 @@ public class Products {
     public void removeIngredient(ProductIngredients ingredient){
         ingredientsAssigned.remove(ingredient);
     }
+
 }
