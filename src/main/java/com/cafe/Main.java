@@ -40,7 +40,7 @@ public class Main extends Application{
                 new Customer("moller","ayman","01000000002","password2"),
                 new Customer("Hazem","ibrahim","01000000003","password3"));
         Collections.addAll(AppData.cashier,
-                new Cashier("ali","ahmed","1234567911","password1")
+                new Cashier("ali","ahmed","1","1")
                 );
         Collections.addAll(AppData.admin,
                 new Admin("mohammed","eid","1","password2")
