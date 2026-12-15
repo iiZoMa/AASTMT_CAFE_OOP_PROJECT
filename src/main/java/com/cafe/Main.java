@@ -18,8 +18,8 @@ public class Main extends Application{
 
 
 @Override
-    public void start(Stage mainStage) throws Exception {// this will be our actual main
-    IngredientRepository ingredientRepository=new IngredientRepository();
+   public void start(Stage mainStage) throws Exception {// this will be our actual main
+   /* IngredientRepository ingredientRepository=new IngredientRepository();
     try {
         AppData.ingredients.setAll(ingredientRepository.getAllIngredients());
     }finally {
@@ -32,6 +32,7 @@ public class Main extends Application{
     }finally {
         userRepository.close();
     }
+    */
 
         Parent root = FXMLLoader.load(getClass().getResource("/Scenes/accountCreationScene.fxml"));
         Scene scene = new Scene(root);
@@ -61,7 +62,23 @@ public class Main extends Application{
                 new Products("Shawerma Combo", new BigDecimal("110.00"), "Double shawerma wrap served with fries and toum", foodCategory.SYRIANSANDWICHES, "/images/shawermaPhoto.png"),
                 new Products("Chicken Fajita", new BigDecimal("75.00"), "Grilled chicken strips with peppers and melted cheese", foodCategory.SYRIANSANDWICHES, "/images/shawermaPhoto.png"),
 
-                // FRESHJUICE (4 items so both vertical and horizontal scrolling can be tested)
+                // EGYPTIANSANDWICHES
+                new Products("Taameya Sandwich", new BigDecimal("32.00"), "Egyptian falafel with salad and tahini in baladi bread", foodCategory.EGYPTIANSANDWICHES, "/images/flafelPhoto.png"),
+                new Products("Alexandrian Foul Sandwich", new BigDecimal("28.00"), "Seasoned fava beans with fresh vegetables in baladi bread", foodCategory.EGYPTIANSANDWICHES, "/images/flafelPhoto.png"),
+
+                // HOTDRINKS
+                new Products("Turkish Coffee", new BigDecimal("30.00"), "Traditional rich Turkish coffee", foodCategory.HOTDRINKS, "/images/coffeePhoto.jpg"),
+                new Products("Cappuccino", new BigDecimal("45.00"), "Espresso topped with steamed milk and foam", foodCategory.HOTDRINKS, "/images/coffeePhoto.jpg"),
+
+                // COLDDRINKS
+                new Products("Iced Coffee", new BigDecimal("42.00"), "Chilled coffee served over ice", foodCategory.COLDDRINKS, "/images/icedCoffeePhoto.jpg"),
+                new Products("Iced Mocha", new BigDecimal("48.00"), "Cold coffee blended with chocolate and milk", foodCategory.COLDDRINKS, "/images/icedCoffeePhoto.jpg"),
+
+                // SNACK
+                new Products("Seasoned Fries", new BigDecimal("28.00"), "Crispy fries with our house seasoning", foodCategory.SNACK, "/images/friesPhoto.jpg"),
+                new Products("Cheesy Fries", new BigDecimal("38.00"), "Golden fries topped with melted cheese", foodCategory.SNACK, "/images/friesPhoto.jpg"),
+
+                // FRESHJUICE
                 new Products("Orange Juice", new BigDecimal("25.00"), "Freshly squeezed baladi orange juice", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png"),
                 new Products("Mango Juice", new BigDecimal("35.00"), "Thick natural Egyptian mango juice", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png"),
                 new Products("Strawberry Juice", new BigDecimal("30.00"), "Chilled fresh strawberry blend", foodCategory.FRESHJUICE, "/images/shawermaPhoto.png"),
