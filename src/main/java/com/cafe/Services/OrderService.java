@@ -4,6 +4,7 @@ import com.cafe.Classes.*;
 import com.cafe.Repositories.*;
 import com.cafe.Users.*;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class OrderService {
@@ -15,8 +16,8 @@ public class OrderService {
         this.auth= auth;
     }
 
-    public void addOrder( Employees employee,Orders order){
-        auth.checkEmployee(employee);
+    public void addOrder( Orders order) throws SQLException {
+
         orderRepository.addOrder(order);
     }
 
@@ -30,8 +31,5 @@ public class OrderService {
         return orderRepository.getAllOrders();
     }
 
-    public Orders getOrderById(Employees employee,int orderId){
-        auth.checkEmployee(employee);
-        return orderRepository.getOrderById(orderId);
-    }
+
 }

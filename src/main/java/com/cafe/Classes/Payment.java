@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 
 public class Payment{
     private int paymentId;
-    private static int paymentNextId=1;
     private BigDecimal amount;
     private LocalDateTime paidAt;
     private PaymentStatus status;
@@ -27,7 +26,25 @@ public class Payment{
         this.paidAt=null;
         this.status=PaymentStatus.PENDING;
         this.method=method;
-        this.paymentId=paymentNextId++;
+
+    }
+
+    public Payment(int paymentId, BigDecimal amount,PaymentMethod method){
+
+        if (amount==null){
+            throw new IllegalArgumentException("Amount not found!");
+        }
+        if (method==null){
+            throw new IllegalArgumentException("Method not found!");
+        }
+        if ( amount.compareTo(BigDecimal.ZERO) <= 0){
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+        this.paymentId=paymentId;
+        this.amount=amount;
+        this.paidAt=null;
+        this.status=PaymentStatus.PENDING;
+        this.method=method;
     }
 
     //gettres
