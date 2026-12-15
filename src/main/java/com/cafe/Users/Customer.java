@@ -7,6 +7,10 @@ public class Customer extends User {
         super(firstName, lastName,phone,password,"Customer");
         this.CustomerId=CustomerNextId++;
     }
+    public Customer(int customerId,String firstName, String lastName, String phone, String password){
+        super(customerId, firstName, lastName, phone, password, "Customer");
+        this.CustomerId=customerId;
+    }
     public int getCustomerId(){
         return CustomerId;
     }

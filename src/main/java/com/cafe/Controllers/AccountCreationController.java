@@ -1,5 +1,6 @@
 package com.cafe.Controllers;
 
+import com.cafe.Repositories.UserRepository;
 import com.cafe.Users.*;
 
 import javafx.fxml.FXML;
@@ -38,6 +39,11 @@ public class AccountCreationController extends PrimaryController{
         String lname = lastNameField1.getText();
         String phoneno= phoneNoField.getText();
         String pass = passwordField.getText();
+        UserRepository userRepository=new UserRepository();
+        if(userRepository.phoneExists(phoneno)==true){
+
+        }
+
         boolean found=false;
         for(int i = 0;i< customer.size();i++){
             if((customer.get(i).getFirstName().equals(fname))&&(customer.get(i).getLastName().equals(lname))){

@@ -7,6 +7,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 
+import javax.swing.*;
 import java.io.IOException;
 
 public class CashierController extends PrimaryController{
@@ -29,7 +30,10 @@ public class CashierController extends PrimaryController{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/accountCreationScene.fxml"));
             switchScene(e,loader);
         }
+    }
 
-
+    public void accessOptions(ActionEvent e) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/cashierMenuOrders.fxml"));
+        switchScene(e,loader);
     }
 }

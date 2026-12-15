@@ -38,6 +38,7 @@ public class Products {
         this.category = category;
         this.imagePath = imagePath;
         this.isAvailable = isAvailable;
+        this.ingredientsAssigned = new ArrayList<>();
     }
 
 
@@ -102,4 +103,5 @@ public class Products {
     public void removeIngredient(ProductIngredients ingredient){
         ingredientsAssigned.remove(ingredient);
     }
+
 }
