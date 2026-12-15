@@ -56,6 +56,7 @@ public class Main extends Application{
 
         mainStage.setScene(scene);
         mainStage.show();
+    mainStage.setResizable(false);
     }
     public static void main(String[] args) {
 
