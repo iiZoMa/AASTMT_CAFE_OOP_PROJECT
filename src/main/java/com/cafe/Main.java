@@ -52,16 +52,20 @@ public class Main extends Application{
     }
 
         Parent root = FXMLLoader.load(getClass().getResource("/Scenes/accountCreationScene.fxml"));
-        Scene scene = new Scene(root);
+        Scene scene = new Scene(root, 980, 640);
+        if (getClass().getResource("/styles/app.css") != null) {
+            scene.getStylesheets().add(getClass().getResource("/styles/app.css").toExternalForm());
+        }
         mainStage.setTitle("AASTMT CAFE APP");// the title for the window
         Image windowIcon = new Image("/images/img.png");// the small icon for the window
         mainStage.getIcons().add(windowIcon);//sets the icon
 
 
-        mainStage.setResizable(false);
+        mainStage.setResizable(true);
+        mainStage.setMinWidth(760);
+        mainStage.setMinHeight(520);
         mainStage.setScene(scene);
         mainStage.show();
-    mainStage.setResizable(false);
     }
     public static void main(String[] args) {
         

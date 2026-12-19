@@ -1,49 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Line?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.AdminController">
+<AnchorPane prefHeight="640.0" prefWidth="980.0" style="-fx-background-color: #FBF8F4;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.AdminController">
    <children>
-      <Label fx:id="nameLabel" layoutX="22.0" layoutY="14.0" text="Hello user" />
-      <Button layoutX="109.0" layoutY="86.0" mnemonicParsing="false" onAction="#inventoryselect" prefHeight="25.0" prefWidth="92.0">
-         <graphic>
-            <ImageView fitHeight="76.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../images/inventoryIcon.png" />
-               </image>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-            </ImageView>
-         </graphic>
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor></Button>
-      <Line endX="499.0" layoutX="100.0" layoutY="47.0" startX="-100.0" />
-      <Label alignment="CENTER" layoutX="239.0" layoutY="59.0" prefHeight="17.0" prefWidth="122.0" text="ADMIN PANEL" />
-      <Button fx:id="signoutButton" layoutX="503.0" layoutY="10.0" mnemonicParsing="false" onAction="#signout" prefHeight="25.0" prefWidth="67.0" text="SIGNOUT">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor></Button>
-      <Label layoutX="123.0" layoutY="170.0" text="INVENTORY" />
-      <Button layoutX="254.0" layoutY="86.0" mnemonicParsing="false" onAction="#menuselect" prefHeight="25.0" prefWidth="92.0">
-         <graphic>
-            <ImageView fitHeight="76.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../images/menuIcon.png" />
-               </image>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-            </ImageView>
-         </graphic>
-      </Button>
-      <Label layoutX="282.0" layoutY="170.0" text="MENU" />
+      <HBox spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- Main Workspace -->
+            <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-padding: 12 18 12 18;">
+                     <children>
+                        <VBox spacing="2.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                 <children>
+                                    <Label fx:id="nameLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="Hello user" />
+                                    <Label style="-fx-background-color: #E6F4EC; -fx-text-fill: #1D6F42; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 999; -fx-padding: 3 9 3 9;" text="Admin" />
+                                 </children>
+                              </HBox>
+                              <Label style="-fx-font-size: 11px; -fx-text-fill: #7D6D63;" text="ADMIN PANEL — Manage Inventory &amp; Cafe Menu" />
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="signoutButton" mnemonicParsing="false" onAction="#signout" prefHeight="34.0" style="-fx-background-color: #FDECEC; -fx-text-fill: #B42318; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 6 14 6 14;" text="SIGNOUT">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+
+                  <StackPane style="-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #EAE1D7; -fx-border-radius: 16;" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox alignment="CENTER" spacing="22.0">
+                           <children>
+                              <VBox alignment="CENTER" spacing="4.0">
+                                 <children>
+                                    <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #8B3A22;" text="MANAGEMENT" />
+                                    <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="ADMIN PANEL" />
+                                    <Label style="-fx-font-size: 12px; -fx-text-fill: #7D6D63;" text="Select a section to manage stock or menu items" />
+                                 </children>
+                              </VBox>
+                              <HBox alignment="CENTER" spacing="24.0">
+                                 <children>
+                                    <VBox alignment="CENTER" spacing="12.0" style="-fx-background-color: #FAF6F1; -fx-background-radius: 16; -fx-border-color: #EAE1D7; -fx-border-radius: 16;">
+                                       <padding>
+                                          <Insets bottom="22.0" left="28.0" right="28.0" top="22.0" />
+                                       </padding>
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#inventoryselect" prefHeight="104.0" prefWidth="118.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E6DDD3; -fx-border-radius: 14; -fx-background-radius: 14;">
+                                             <graphic>
+                                                <ImageView fitHeight="72.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
+                                                   <image>
+                                                      <Image url="@../images/inventoryIcon.png" />
+                                                   </image>
+                                                </ImageView>
+                                             </graphic>
+                                             <cursor>
+                                                <Cursor fx:constant="HAND" />
+                                             </cursor>
+                                          </Button>
+                                          <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#inventoryselect" prefHeight="34.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 9;" text="INVENTORY">
+                                             <cursor>
+                                                <Cursor fx:constant="HAND" />
+                                             </cursor>
+                                          </Button>
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER" spacing="12.0" style="-fx-background-color: #FAF6F1; -fx-background-radius: 16; -fx-border-color: #EAE1D7; -fx-border-radius: 16;">
+                                       <padding>
+                                          <Insets bottom="22.0" left="28.0" right="28.0" top="22.0" />
+                                       </padding>
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#menuselect" prefHeight="104.0" prefWidth="118.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E6DDD3; -fx-border-radius: 14; -fx-background-radius: 14;">
+                                             <graphic>
+                                                <ImageView fitHeight="72.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
+                                                   <image>
+                                                      <Image url="@../images/menuIcon.png" />
+                                                   </image>
+                                                </ImageView>
+                                             </graphic>
+                                             <cursor>
+                                                <Cursor fx:constant="HAND" />
+                                             </cursor>
+                                          </Button>
+                                          <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#menuselect" prefHeight="34.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 9;" text="MENU">
+                                             <cursor>
+                                                <Cursor fx:constant="HAND" />
+                                             </cursor>
+                                          </Button>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </StackPane>
+               </children>
+            </VBox>
+
+            <!-- Slim Right Navigation Rail -->
+            <VBox alignment="TOP_CENTER" minWidth="78.0" prefWidth="82.0" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-border-color: transparent transparent transparent #EAE1D7;">
+               <padding>
+                  <Insets bottom="16.0" left="8.0" right="8.0" top="16.0" />
+               </padding>
+               <children>
+                  <StackPane maxHeight="42.0" maxWidth="42.0" minHeight="42.0" minWidth="42.0" style="-fx-background-color: #8B3A22; -fx-background-radius: 12;">
+                     <children>
+                        <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="AC" />
+                     </children>
+                  </StackPane>
+                  <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7D6D63;" text="AASTMT" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #F4ECE4; -fx-text-fill: #8B3A22; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 4 10 4;" text="Admin">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#inventoryselect" style="-fx-background-color: transparent; -fx-text-fill: #7D6D63; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 10 4 10 4;" text="Stock">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#menuselect" style="-fx-background-color: transparent; -fx-text-fill: #7D6D63; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 10 4 10 4;" text="Menu">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Region VBox.vgrow="ALWAYS" />
+                  <VBox alignment="CENTER" spacing="4.0">
+                     <children>
+                        <StackPane maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" style="-fx-background-color: #F5EFE8; -fx-background-radius: 999;">
+                           <children>
+                              <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #8B3A22;" text="A" />
+                           </children>
+                        </StackPane>
+                        <Label style="-fx-font-size: 10px; -fx-text-fill: #7D6D63;" text="Admin" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
    </children>
 </AnchorPane>

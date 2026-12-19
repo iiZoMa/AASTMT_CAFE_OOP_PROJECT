@@ -1,39 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.AccountCreationController">
+<AnchorPane prefHeight="640.0" prefWidth="980.0" style="-fx-background-color: #FBF8F4;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.AccountCreationController">
    <children>
-      <Label alignment="CENTER" layoutX="162.0" layoutY="90.0" prefHeight="17.0" prefWidth="281.0" text="SIGN UP" />
-      <TextField fx:id="firstNameField" layoutX="208.0" layoutY="147.0" prefHeight="25.0" prefWidth="90.0" promptText="First name">
-         <cursor>
-            <Cursor fx:constant="TEXT" />
-         </cursor>
-      </TextField>
-      <PasswordField fx:id="passwordField" layoutX="226.0" layoutY="251.0" prefHeight="25.0" prefWidth="158.0" promptText="Create a password">
-         <cursor>
-            <Cursor fx:constant="TEXT" />
-         </cursor></PasswordField>
-      <Label alignment="CENTER" layoutX="263.0" layoutY="130.0" prefHeight="17.0" prefWidth="71.0" text="Full name" />
-      <Label layoutX="227.0" layoutY="234.0" prefHeight="17.0" prefWidth="71.0" text="Password" />
-      <Button fx:id="submitSignUp" layoutX="274.0" layoutY="294.0" mnemonicParsing="false" onAction="#submitSignup" text="Sign up" />
-      <TextField fx:id="phoneNoField" layoutX="226.0" layoutY="200.0" prefHeight="25.0" prefWidth="158.0" promptText="Enter your phone Number">
-         <cursor>
-            <Cursor fx:constant="TEXT" />
-         </cursor>
-      </TextField>
-      <Label layoutX="223.0" layoutY="183.0" text="Phone number" />
-      <TextField fx:id="lastNameField1" layoutX="305.0" layoutY="147.0" prefHeight="25.0" prefWidth="90.0" promptText="Last name">
-         <cursor>
-            <Cursor fx:constant="TEXT" />
-         </cursor>
-      </TextField>
-      <Label fx:id="errorLabel" layoutX="51.0" layoutY="276.0" text="*Accounts with the same information exist. if you have an already existing account try logging in" textFill="#f80000" visible="false" />
-      <Button layoutX="210.0" layoutY="328.0" mnemonicParsing="false" onAction="#backout" prefHeight="25.0" prefWidth="189.0" text="Exit" />
+      <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <VBox maxHeight="-Infinity" maxWidth="410.0" prefWidth="395.0" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 18; -fx-border-color: #EAE1D7; -fx-border-radius: 18; -fx-effect: dropshadow(gaussian, rgba(55,34,20,0.08), 18, 0, 0, 4);">
+               <padding>
+                  <Insets bottom="26.0" left="30.0" right="30.0" top="26.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER" spacing="4.0">
+                     <children>
+                        <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #8B3A22;" text="CUSTOMER REGISTRATION" />
+                        <Label alignment="CENTER" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="SIGN UP" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="Full name" />
+                        <HBox spacing="8.0">
+                           <children>
+                              <TextField fx:id="firstNameField" prefHeight="38.0" promptText="First name" HBox.hgrow="ALWAYS">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                              </TextField>
+                              <TextField fx:id="lastNameField1" prefHeight="38.0" promptText="Last name" HBox.hgrow="ALWAYS">
+                                 <cursor>
+                                    <Cursor fx:constant="TEXT" />
+                                 </cursor>
+                              </TextField>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="Phone number" />
+                        <TextField fx:id="phoneNoField" prefHeight="38.0" promptText="Enter your phone number">
+                           <cursor>
+                              <Cursor fx:constant="TEXT" />
+                           </cursor>
+                        </TextField>
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="Password" />
+                        <PasswordField fx:id="passwordField" prefHeight="38.0" promptText="Create a password">
+                           <cursor>
+                              <Cursor fx:constant="TEXT" />
+                           </cursor>
+                        </PasswordField>
+                     </children>
+                  </VBox>
+                  <Label fx:id="errorLabel" style="-fx-font-size: 11px; -fx-text-fill: #B42318;" text="*Accounts with the same information exist. If you have an account try logging in." visible="false" wrapText="true" />
+                  <VBox spacing="8.0">
+                     <children>
+                        <Button fx:id="submitSignUp" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#submitSignup" prefHeight="40.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 10;" text="Sign up">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#backout" prefHeight="36.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-font-weight: bold; -fx-background-radius: 10;" text="Exit">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
    </children>
 </AnchorPane>

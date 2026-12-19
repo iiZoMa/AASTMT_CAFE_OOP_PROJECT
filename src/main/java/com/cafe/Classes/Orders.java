@@ -25,7 +25,7 @@ public class Orders {
     // Constructor for creating new orders
     public Orders(Customer customer, Cashier cashier, OrderMethod method, String notes) {
 
-        if (customer == null) {
+        if (customer == null && method != OrderMethod.CASHIER) {
             throw new IllegalArgumentException("Customer cannot be null");
         }
 

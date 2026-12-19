@@ -28,8 +28,21 @@ public class PrimaryController {
 
         root = loader.load();
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setScene(scene);
+        if (stage.getScene() != null) {
+            stage.getScene().setRoot(root);
+            if (getClass().getResource("/styles/app.css") != null) {
+                String css = getClass().getResource("/styles/app.css").toExternalForm();
+                if (!stage.getScene().getStylesheets().contains(css)) {
+                    stage.getScene().getStylesheets().add(css);
+                }
+            }
+        } else {
+            scene = new Scene(root);
+            if (getClass().getResource("/styles/app.css") != null) {
+                scene.getStylesheets().add(getClass().getResource("/styles/app.css").toExternalForm());
+            }
+            stage.setScene(scene);
+        }
         stage.show();
     }
 

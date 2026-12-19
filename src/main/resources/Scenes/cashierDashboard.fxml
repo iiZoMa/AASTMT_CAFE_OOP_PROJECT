@@ -1,31 +1,164 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Line?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.CashierController">
+<AnchorPane prefHeight="640.0" prefWidth="980.0" style="-fx-background-color: #FBF8F4;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.CashierController">
    <children>
-      <Label fx:id="nameLabel" layoutX="25.0" layoutY="26.0" text="Hello user" />
-      <Line endX="499.0" layoutX="101.0" layoutY="59.0" startX="-100.0" />
-      <Button fx:id="signoutButton" layoutX="519.0" layoutY="22.0" mnemonicParsing="false" onAction="#signout" prefHeight="25.0" prefWidth="67.0" text="SIGNOUT">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor></Button>
-      <Label layoutX="225.0" layoutY="26.0" text="CASHIER DASHBOARD" />
-      <Button fx:id="menuAccess" layoutX="52.0" layoutY="88.0" mnemonicParsing="false" onAction="#accessOptions" prefHeight="17.0" prefWidth="67.0">
-         <graphic>
-            <ImageView fitHeight="95.0" fitWidth="76.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../images/cashierMenu.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </Button>
-      <Label layoutX="54.0" layoutY="172.0" text="CREATE ORDERS" />
+      <HBox spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- Main Workspace -->
+            <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+               </padding>
+               <children>
+                  <!-- Top Header Bar -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-padding: 12 18 12 18;">
+                     <children>
+                        <VBox spacing="2.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                 <children>
+                                    <Label fx:id="nameLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="Hello user" />
+                                    <Label style="-fx-background-color: #E6F4EC; -fx-text-fill: #1D6F42; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 999; -fx-padding: 3 9 3 9;" text="Active Shift" />
+                                 </children>
+                              </HBox>
+                              <Label style="-fx-font-size: 11px; -fx-text-fill: #7D6D63;" text="CASHIER DASHBOARD — Manage incoming &amp; completed orders" />
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#refreshOrders" prefHeight="34.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 6 14 6 14;" text="Refresh">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                        <Button fx:id="signoutButton" mnemonicParsing="false" onAction="#signout" prefHeight="34.0" style="-fx-background-color: #FDECEC; -fx-text-fill: #B42318; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 6 14 6 14;" text="SIGNOUT">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+
+                  <!-- Content Split: Create Order Card + Active/Done Order Cards -->
+                  <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox alignment="TOP_CENTER" minWidth="170.0" prefWidth="185.0" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14;">
+                           <padding>
+                              <Insets bottom="18.0" left="14.0" right="14.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="POS MENU" />
+                              <Button fx:id="menuAccess" mnemonicParsing="false" onAction="#accessOptions" prefHeight="112.0" prefWidth="112.0" style="-fx-background-color: #FAF6F1; -fx-border-color: #E6DDD3; -fx-border-radius: 14; -fx-background-radius: 14;">
+                                 <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                 </cursor>
+                                 <graphic>
+                                    <ImageView fitHeight="74.0" fitWidth="74.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/cashierMenu.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                              <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#accessOptions" prefHeight="36.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-background-radius: 10;" text="CREATE ORDERS">
+                                 <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                 </cursor>
+                              </Button>
+                           </children>
+                        </VBox>
+                        <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <VBox spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14;" VBox.vgrow="ALWAYS">
+                                 <padding>
+                                    <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                                 </padding>
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <VBox spacing="1.0">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #231812;" text="ACTIVE ORDERS" />
+                                                <Label style="-fx-font-size: 11px; -fx-text-fill: #7D6D63;" text="Pending or cancelled orders — mark Done to move below" />
+                                             </children>
+                                          </VBox>
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label style="-fx-background-color: #FEF3C7; -fx-text-fill: #92400E; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 999; -fx-padding: 3 9 3 9;" text="In Queue" />
+                                       </children>
+                                    </HBox>
+                                    <ListView fx:id="ordersListView" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14;" VBox.vgrow="ALWAYS">
+                                 <padding>
+                                    <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                                 </padding>
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1D6F42;" text="DONE ORDERS" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label style="-fx-background-color: #E6F4EC; -fx-text-fill: #1D6F42; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 999; -fx-padding: 3 9 3 9;" text="Completed" />
+                                       </children>
+                                    </HBox>
+                                    <ListView fx:id="doneOrdersListView" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- Slim Right Navigation Rail (matches screenshot) -->
+            <VBox alignment="TOP_CENTER" minWidth="78.0" prefWidth="82.0" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-border-color: transparent transparent transparent #EAE1D7;">
+               <padding>
+                  <Insets bottom="16.0" left="8.0" right="8.0" top="16.0" />
+               </padding>
+               <children>
+                  <StackPane maxHeight="42.0" maxWidth="42.0" minHeight="42.0" minWidth="42.0" style="-fx-background-color: #8B3A22; -fx-background-radius: 12;">
+                     <children>
+                        <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="AC" />
+                     </children>
+                  </StackPane>
+                  <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7D6D63;" text="AASTMT" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #F4ECE4; -fx-text-fill: #8B3A22; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 4 10 4;" text="Orders">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#accessOptions" style="-fx-background-color: transparent; -fx-text-fill: #7D6D63; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 10 4 10 4;" text="POS">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Region VBox.vgrow="ALWAYS" />
+                  <VBox alignment="CENTER" spacing="4.0">
+                     <children>
+                        <StackPane maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" style="-fx-background-color: #F5EFE8; -fx-background-radius: 999;">
+                           <children>
+                              <Label fx:id="userInitialLabel" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #8B3A22;" text="C" />
+                           </children>
+                        </StackPane>
+                        <Label fx:id="userShortNameLabel" style="-fx-font-size: 10px; -fx-text-fill: #7D6D63;" text="Cashier" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
    </children>
 </AnchorPane>

@@ -77,8 +77,12 @@ public class AccountCreationController extends PrimaryController {
             stage = (Stage) ((Node) e.getSource())
                     .getScene().getWindow();
 
-            scene = new Scene(root);
-            stage.setScene(scene);
+            if (stage.getScene() != null) {
+                stage.getScene().setRoot(root);
+            } else {
+                scene = new Scene(root);
+                stage.setScene(scene);
+            }
             stage.show();
 
         } finally {
@@ -178,8 +182,12 @@ public class AccountCreationController extends PrimaryController {
             stage = (Stage) ((Node) e.getSource())
                     .getScene().getWindow();
 
-            scene = new Scene(root);
-            stage.setScene(scene);
+            if (stage.getScene() != null) {
+                stage.getScene().setRoot(root);
+            } else {
+                scene = new Scene(root);
+                stage.setScene(scene);
+            }
             stage.show();
 
         } else {
@@ -227,8 +235,12 @@ public class AccountCreationController extends PrimaryController {
             stage = (Stage) ((Node) e.getSource())
                     .getScene().getWindow();
 
-            scene = new Scene(root);
-            stage.setScene(scene);
+            if (stage.getScene() != null) {
+                stage.getScene().setRoot(root);
+            } else {
+                scene = new Scene(root);
+                stage.setScene(scene);
+            }
             stage.show();
 
         } else {
@@ -276,8 +288,12 @@ public class AccountCreationController extends PrimaryController {
             stage = (Stage) ((Node) e.getSource())
                     .getScene().getWindow();
 
-            scene = new Scene(root);
-            stage.setScene(scene);
+            if (stage.getScene() != null) {
+                stage.getScene().setRoot(root);
+            } else {
+                scene = new Scene(root);
+                stage.setScene(scene);
+            }
             stage.show();
 
         } else {

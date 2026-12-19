@@ -40,8 +40,16 @@ public class OrderRepository extends BaseRepository {
             try (PreparedStatement ps = connection.prepareStatement(
                     orderSQL, Statement.RETURN_GENERATED_KEYS)) {
 
-                ps.setInt(1, order.getCustomer().getUserId());
-                ps.setInt(2, order.getCashier().getUserId());
+                if (order.getCustomer() != null) {
+                    ps.setInt(1, order.getCustomer().getUserId());
+                } else {
+                    ps.setNull(1, Types.INTEGER);
+                }
+                if (order.getCashier() != null) {
+                    ps.setInt(2, order.getCashier().getUserId());
+                } else {
+                    ps.setNull(2, Types.INTEGER);
+                }
                 ps.setString(3, order.getStatus().name());
                 ps.setString(4, order.getMethod().name());
                 ps.setString(5, order.getNotes());
@@ -196,10 +204,9 @@ public class OrderRepository extends BaseRepository {
             while (rs.next()) {
                 int orderId = rs.getInt("order_id");
                 int customerId = rs.getInt("customer_id");
+                Customer customer = rs.wasNull() ? null : findCustomerById(customerId);
                 int cashierId = rs.getInt("cashier_id");
-
-                Customer customer = findCustomerById(customerId);
-                Cashier cashier = findCashierById(cashierId);
+                Cashier cashier = rs.wasNull() ? null : findCashierById(cashierId);
 
                 Orders order = new Orders(
                         orderId,
@@ -224,7 +231,15 @@ public class OrderRepository extends BaseRepository {
         return orders;
     }
 
-
-
-
+    public void updateOrderStatus(int orderId, OrderStatus status) throws SQLException {
+        if (status == null) {
+            throw new IllegalArgumentException("Order status cannot be null");
+        }
+        String sql = "UPDATE orders SET statuss = ? WHERE order_id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, status.name());
+            ps.setInt(2, orderId);
+            ps.executeUpdate();
+        }
+    }
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
@@ -12,174 +13,250 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.MenuController">
+<AnchorPane prefHeight="640.0" prefWidth="980.0" style="-fx-background-color: #FBF8F4;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.MenuController">
    <children>
-      <Button fx:id="openAdd" layoutX="491.0" layoutY="11.0" mnemonicParsing="false" onAction="#openPopup" text="Add product">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor></Button>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutY="48.0" prefHeight="352.0" prefWidth="602.0">
-         <content>
-            <VBox fx:id="categoriesContainer" prefWidth="602.0" />
-         </content>
-      </ScrollPane>
-      <Line endX="602.0" endY="45.0" startY="44.999996185302734" />
-      <Text layoutX="243.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="MENU" textAlignment="CENTER" wrappingWidth="99.39970397949219">
-         <font>
-            <Font size="25.0" />
-         </font>
-      </Text>
-      <AnchorPane fx:id="addItemPopup" layoutX="69.0" layoutY="29.0" prefHeight="352.0" prefWidth="463.0" style="-fx-background-color: white; -fx-border-color: black;" visible="false">
+      <HBox spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Button fx:id="backoutAdd" layoutX="392.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" prefHeight="25.0" prefWidth="61.0" text="Exit" />
-            <Label layoutX="199.0" layoutY="14.0" text="ADD ITEM">
-               <font>
-                  <Font name="Arial" size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="productName" layoutX="14.0" layoutY="63.0" promptText="Enter name">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor></TextField>
-            <TextArea fx:id="productDesc" layoutX="14.0" layoutY="106.0" prefHeight="85.0" prefWidth="200.0" promptText="Create description" wrapText="true">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor></TextArea>
-            <Label layoutX="14.0" layoutY="46.0" text="Name" />
-            <Label layoutX="14.0" layoutY="88.0" text="Description" />
-            <Spinner fx:id="productPrice" editable="true" layoutX="286.0" layoutY="59.0" prefHeight="25.0" prefWidth="165.0">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor></Spinner>
-            <Label layoutX="286.0" layoutY="42.0" text="Price" />
-            <ImageView fx:id="productImagePreview" fitHeight="101.0" fitWidth="165.0" layoutX="285.0" layoutY="90.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../images/addImageIcon.png" />
-               </image>
-            </ImageView>
-            <Button layoutX="285.0" layoutY="196.0" mnemonicParsing="false" onAction="#chooseImage" prefHeight="25.0" prefWidth="165.0" text="Add image">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <Button fx:id="openAssign" layoutX="14.0" layoutY="195.0" mnemonicParsing="false" onAction="#openPopup" prefHeight="25.0" prefWidth="200.0" text="Add Ingredients">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <Button layoutX="143.0" layoutY="308.0" mnemonicParsing="false" onAction="#submitProduct" prefHeight="25.0" prefWidth="178.0" text="Create product">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <ChoiceBox fx:id="foodCategoryChoice" layoutX="14.0" layoutY="233.0" prefWidth="150.0">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></ChoiceBox>
-            <Label fx:id="nullErrorLabel" alignment="CENTER" layoutX="-2.0" layoutY="292.0" prefHeight="17.0" prefWidth="463.0" text="Label" textFill="RED" visible="false" />
-            <AnchorPane fx:id="assignIngredientPopup" layoutX="-4.0" layoutY="-2.0" prefHeight="352.0" prefWidth="463.0" style="-fx-background-color: white; -fx-border-color: black;" visible="false">
+            <!-- Main Workspace -->
+            <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+               </padding>
                <children>
-                  <Label fx:id="ingredientsAssignText" layoutX="135.0" layoutY="14.0" text="ASSIGN INGREDIENTS TO PRODUCT" />
-                  <ListView fx:id="assignedListView" layoutX="14.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0">
-                     <cursor>
-                        <Cursor fx:constant="DEFAULT" />
-                     </cursor></ListView>
-                  <ListView fx:id="inventoryListView" layoutX="241.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0">
-                     <cursor>
-                        <Cursor fx:constant="DEFAULT" />
-                     </cursor></ListView>
-                  <Label layoutX="314.0" layoutY="43.0" text="INVENTORY" />
-                  <Label layoutX="53.0" layoutY="43.0" text="ASSIGNED INGREDIENTS" />
-                  <Button fx:id="backoutSub" layoutX="414.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" text="Exit">
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-padding: 12 16 12 16;">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#exitMenu" prefHeight="32.0" prefWidth="34.0" style="-fx-background-color: #F5EFE8; -fx-background-radius: 8;">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <graphic>
+                              <ImageView fitHeight="15.0" fitWidth="17.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/backoutIcon.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <VBox spacing="1.0">
+                           <children>
+                              <Label style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="MENU MANAGEMENT" />
+                              <Label style="-fx-font-size: 11px; -fx-text-fill: #7D6D63;" text="Add, edit, and organize cafe menu items" />
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="openAdd" mnemonicParsing="false" onAction="#openPopup" prefHeight="34.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 6 16 6 16;" text="Add product">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <VBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14;" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                           <content>
+                              <VBox fx:id="categoriesContainer" spacing="12.0" />
+                           </content>
+                        </ScrollPane>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <!-- Slim Right Navigation Rail -->
+            <VBox alignment="TOP_CENTER" minWidth="78.0" prefWidth="82.0" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-border-color: transparent transparent transparent #EAE1D7;">
+               <padding>
+                  <Insets bottom="16.0" left="8.0" right="8.0" top="16.0" />
+               </padding>
+               <children>
+                  <StackPane maxHeight="42.0" maxWidth="42.0" minHeight="42.0" minWidth="42.0" style="-fx-background-color: #8B3A22; -fx-background-radius: 12;">
+                     <children>
+                        <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="AC" />
+                     </children>
+                  </StackPane>
+                  <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7D6D63;" text="AASTMT" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#exitMenu" style="-fx-background-color: transparent; -fx-text-fill: #7D6D63; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 10 4 10 4;" text="Admin">
                      <cursor>
                         <Cursor fx:constant="HAND" />
-                     </cursor></Button>
-                  <Label fx:id="errorLabel" alignment="CENTER" layoutX="130.0" layoutY="27.0" prefHeight="17.0" prefWidth="200.0" text="Label" textAlignment="CENTER" textFill="RED" visible="false" />
+                     </cursor>
+                  </Button>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #F4ECE4; -fx-text-fill: #8B3A22; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 4 10 4;" text="Menu">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Region VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <StackPane pickOnBounds="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <AnchorPane fx:id="addItemPopup" maxHeight="352.0" maxWidth="463.0" prefHeight="352.0" prefWidth="463.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(55,34,20,0.20), 22, 0, 0, 6);" visible="false">
+               <children>
+                  <Button fx:id="backoutAdd" layoutX="392.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" prefHeight="25.0" prefWidth="61.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Exit" />
+                  <Label layoutX="199.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-text-fill: #231812;" text="ADD ITEM">
+                     <font>
+                        <Font name="Arial" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="productName" layoutX="14.0" layoutY="63.0" promptText="Enter name">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </TextField>
+                  <TextArea fx:id="productDesc" layoutX="14.0" layoutY="106.0" prefHeight="85.0" prefWidth="200.0" promptText="Create description" wrapText="true">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </TextArea>
+                  <Label layoutX="14.0" layoutY="46.0" style="-fx-text-fill: #231812; -fx-font-weight: bold;" text="Name" />
+                  <Label layoutX="14.0" layoutY="88.0" style="-fx-text-fill: #231812; -fx-font-weight: bold;" text="Description" />
+                  <Spinner fx:id="productPrice" editable="true" layoutX="286.0" layoutY="59.0" prefHeight="25.0" prefWidth="165.0">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </Spinner>
+                  <Label layoutX="286.0" layoutY="42.0" style="-fx-text-fill: #231812; -fx-font-weight: bold;" text="Price" />
+                  <ImageView fx:id="productImagePreview" fitHeight="101.0" fitWidth="165.0" layoutX="285.0" layoutY="90.0" pickOnBounds="true">
+                     <image>
+                        <Image url="@../images/addImageIcon.png" />
+                     </image>
+                  </ImageView>
+                  <Button layoutX="285.0" layoutY="196.0" mnemonicParsing="false" onAction="#chooseImage" prefHeight="25.0" prefWidth="165.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Add image">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="openAssign" layoutX="14.0" layoutY="195.0" mnemonicParsing="false" onAction="#openPopup" prefHeight="25.0" prefWidth="200.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Add Ingredients">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button layoutX="143.0" layoutY="308.0" mnemonicParsing="false" onAction="#submitProduct" prefHeight="28.0" prefWidth="178.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8;" text="Create product">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <ChoiceBox fx:id="foodCategoryChoice" layoutX="14.0" layoutY="233.0" prefWidth="150.0">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </ChoiceBox>
+                  <Label fx:id="nullErrorLabel" alignment="CENTER" layoutX="-2.0" layoutY="292.0" prefHeight="17.0" prefWidth="463.0" text="Label" textFill="RED" visible="false" />
+                  <AnchorPane fx:id="assignIngredientPopup" layoutX="-4.0" layoutY="-2.0" prefHeight="352.0" prefWidth="463.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-background-radius: 14;" visible="false">
+                     <children>
+                        <Label fx:id="ingredientsAssignText" layoutX="135.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-text-fill: #231812;" text="ASSIGN INGREDIENTS TO PRODUCT" />
+                        <ListView fx:id="assignedListView" layoutX="14.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0">
+                           <cursor>
+                              <Cursor fx:constant="DEFAULT" />
+                           </cursor>
+                        </ListView>
+                        <ListView fx:id="inventoryListView" layoutX="241.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0">
+                           <cursor>
+                              <Cursor fx:constant="DEFAULT" />
+                           </cursor>
+                        </ListView>
+                        <Label layoutX="314.0" layoutY="43.0" text="INVENTORY" />
+                        <Label layoutX="53.0" layoutY="43.0" text="ASSIGNED INGREDIENTS" />
+                        <Button fx:id="backoutSub" layoutX="414.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Exit">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                        <Label fx:id="errorLabel" alignment="CENTER" layoutX="130.0" layoutY="27.0" prefHeight="17.0" prefWidth="200.0" text="Label" textAlignment="CENTER" textFill="RED" visible="false" />
+                     </children>
+                  </AnchorPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="editItemPopup" maxHeight="367.0" maxWidth="479.0" prefHeight="367.0" prefWidth="479.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(55,34,20,0.20), 22, 0, 0, 6);" visible="false">
+               <children>
+                  <Button layoutX="105.0" layoutY="319.0" mnemonicParsing="false" onAction="#deleteItem" prefHeight="28.0" prefWidth="275.0" style="-fx-background-color: #FDECEC; -fx-text-fill: #B42318; -fx-font-weight: bold; -fx-background-radius: 8;" text="Delete Item">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="backoutAdd1" layoutX="392.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" prefHeight="25.0" prefWidth="61.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Exit">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Label layoutX="199.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-text-fill: #231812;" text="EDIT ITEM">
+                     <font>
+                        <Font name="Arial" size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="editProductName" layoutX="14.0" layoutY="63.0" promptText="Edit name">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </TextField>
+                  <TextArea fx:id="editProdDesc" layoutX="14.0" layoutY="106.0" prefHeight="85.0" prefWidth="200.0" promptText="Edit description">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </TextArea>
+                  <Label layoutX="14.0" layoutY="46.0" style="-fx-text-fill: #231812; -fx-font-weight: bold;" text="Name" />
+                  <Label layoutX="14.0" layoutY="88.0" style="-fx-text-fill: #231812; -fx-font-weight: bold;" text="Description" />
+                  <Spinner fx:id="editProdPrice" editable="true" layoutX="286.0" layoutY="59.0" prefHeight="25.0" prefWidth="165.0">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </Spinner>
+                  <Label layoutX="286.0" layoutY="42.0" style="-fx-text-fill: #231812; -fx-font-weight: bold;" text="Price" />
+                  <ImageView fx:id="editImagePreview" fitHeight="101.0" fitWidth="165.0" layoutX="285.0" layoutY="90.0" pickOnBounds="true">
+                     <image>
+                        <Image url="@../images/addImageIcon.png" />
+                     </image>
+                  </ImageView>
+                  <Button layoutX="285.0" layoutY="196.0" mnemonicParsing="false" onAction="#chooseImage" prefHeight="25.0" prefWidth="165.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Edit Image">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="editAssignedIngredients" layoutX="14.0" layoutY="195.0" mnemonicParsing="false" onAction="#openPopup" prefHeight="25.0" prefWidth="200.0" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Edit ingredients">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button layoutX="155.0" layoutY="287.0" mnemonicParsing="false" onAction="#updateItem" prefHeight="28.0" prefWidth="178.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8;" text="Update product">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <ChoiceBox fx:id="editProductCategory" layoutX="14.0" layoutY="233.0" prefWidth="150.0">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </ChoiceBox>
+                  <Label fx:id="nullErrorLabel1" alignment="CENTER" layoutX="219.0" layoutY="270.0" text="Label" textAlignment="CENTER" textFill="RED" visible="false" />
+                  <AnchorPane fx:id="editAssignPopup" layoutX="-4.0" layoutY="-2.0" prefHeight="367.0" prefWidth="489.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-background-radius: 14;" visible="false">
+                     <children>
+                        <Label fx:id="ingredientsAssignText1" layoutX="114.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-text-fill: #231812;" text="EDIT ASSIGNED INGREDIENTS TO PRODUCT" />
+                        <ListView fx:id="editAssignedListView" layoutX="14.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0" />
+                        <ListView fx:id="editInventoryListView" layoutX="241.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0" />
+                        <Label layoutX="314.0" layoutY="43.0" text="INVENTORY" />
+                        <Label layoutX="53.0" layoutY="43.0" text="ASSIGNED INGREDIENTS" />
+                        <Button fx:id="backoutSub2" layoutX="414.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Exit">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                        <Label fx:id="errorLabel1" alignment="CENTER" layoutX="130.0" layoutY="27.0" prefHeight="17.0" prefWidth="200.0" text="Label" textAlignment="CENTER" textFill="RED" visible="false" />
+                     </children>
+                  </AnchorPane>
                </children>
             </AnchorPane>
          </children>
-      </AnchorPane>
-      <AnchorPane fx:id="editItemPopup" layoutX="63.0" layoutY="25.0" prefHeight="367.0" prefWidth="479.0" style="-fx-background-color: white; -fx-border-color: black;" visible="false">
-         <children>
-            <Button layoutX="105.0" layoutY="319.0" mnemonicParsing="false" onAction="#deleteItem" prefHeight="25.0" prefWidth="275.0" text="Delete Item" textFill="RED">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <Button fx:id="backoutAdd1" layoutX="392.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" prefHeight="25.0" prefWidth="61.0" text="Exit">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <Label layoutX="199.0" layoutY="14.0" text="EDIT ITEM">
-               <font>
-                  <Font name="Arial" size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="editProductName" layoutX="14.0" layoutY="63.0" promptText="Edit name">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor></TextField>
-            <TextArea fx:id="editProdDesc" layoutX="14.0" layoutY="106.0" prefHeight="85.0" prefWidth="200.0" promptText="Edit description">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor></TextArea>
-            <Label layoutX="14.0" layoutY="46.0" text="Name" />
-            <Label layoutX="14.0" layoutY="88.0" text="Description" />
-            <Spinner fx:id="editProdPrice" editable="true" layoutX="286.0" layoutY="59.0" prefHeight="25.0" prefWidth="165.0">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor></Spinner>
-            <Label layoutX="286.0" layoutY="42.0" text="Price" />
-            <ImageView fx:id="editImagePreview" fitHeight="101.0" fitWidth="165.0" layoutX="285.0" layoutY="90.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../images/addImageIcon.png" />
-               </image>
-            </ImageView>
-            <Button layoutX="285.0" layoutY="196.0" mnemonicParsing="false" onAction="#chooseImage" prefHeight="25.0" prefWidth="165.0" text="Edit Image">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <Button fx:id="editAssignedIngredients" layoutX="14.0" layoutY="195.0" mnemonicParsing="false" onAction="#openPopup" prefHeight="25.0" prefWidth="200.0" text="Edit ingredients">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <Button layoutX="155.0" layoutY="287.0" mnemonicParsing="false" onAction="#updateItem" prefHeight="25.0" prefWidth="178.0" text="Update product">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></Button>
-            <ChoiceBox fx:id="editProductCategory" layoutX="14.0" layoutY="233.0" prefWidth="150.0">
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor></ChoiceBox>
-            <Label fx:id="nullErrorLabel1" alignment="CENTER" layoutX="219.0" layoutY="270.0" text="Label" textAlignment="CENTER" textFill="RED" visible="false" />
-            <AnchorPane fx:id="editAssignPopup" layoutX="-4.0" layoutY="-2.0" prefHeight="367.0" prefWidth="489.0" style="-fx-background-color: white; -fx-border-color: black;" visible="false">
-               <children>
-                  <Label fx:id="ingredientsAssignText1" layoutX="114.0" layoutY="14.0" text="EDIT ASSIGNED INGREDIENTS TO PRODUCT" />
-                  <ListView fx:id="editAssignedListView" layoutX="14.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0" />
-                  <ListView fx:id="editInventoryListView" layoutX="241.0" layoutY="60.0" prefHeight="281.0" prefWidth="210.0" />
-                  <Label layoutX="314.0" layoutY="43.0" text="INVENTORY" />
-                  <Label layoutX="53.0" layoutY="43.0" text="ASSIGNED INGREDIENTS" />
-                  <Button fx:id="backoutSub2" layoutX="414.0" layoutY="10.0" mnemonicParsing="false" onAction="#exit" text="Exit">
-                     <cursor>
-                        <Cursor fx:constant="HAND" />
-                     </cursor></Button>
-                  <Label fx:id="errorLabel1" alignment="CENTER" layoutX="130.0" layoutY="27.0" prefHeight="17.0" prefWidth="200.0" text="Label" textAlignment="CENTER" textFill="RED" visible="false" />
-               </children>
-            </AnchorPane>
-         </children>
-      </AnchorPane>
-      <Button layoutX="10.0" layoutY="5.0" mnemonicParsing="false" onAction="#exitMenu" prefHeight="33.0" prefWidth="41.0">
-         <graphic>
-            <ImageView fitHeight="21.0" fitWidth="27.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../images/backoutIcon.png" />
-               </image>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-            </ImageView>
-         </graphic>
-      </Button>
+      </StackPane>
    </children>
 </AnchorPane>

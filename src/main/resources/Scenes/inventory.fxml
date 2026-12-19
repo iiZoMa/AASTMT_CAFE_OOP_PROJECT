@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
@@ -10,68 +11,134 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.InventoryController">
+<AnchorPane prefHeight="640.0" prefWidth="980.0" style="-fx-background-color: #FBF8F4;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafe.Controllers.InventoryController">
    <children>
-      <Line endX="322.5" endY="-6.0" layoutX="278.0" layoutY="46.0" startX="-278.0" startY="-6.0" />
-      <Label layoutX="268.0" layoutY="14.0" text="INVENTORY" />
-      <VBox layoutX="52.0" layoutY="88.0" prefHeight="200.0" prefWidth="100.0" />
-      <Button fx:id="addIngredientButton" layoutX="456.0" layoutY="50.0" mnemonicParsing="false" onAction="#addIngredientButton" text="Add Ingredient" />
-      <ListView fx:id="inventoryListView" layoutX="3.0" layoutY="100.0" onEditStart="#initialize" prefHeight="200.0" prefWidth="585.0" />
-      <AnchorPane fx:id="addIngredientPopup" layoutX="124.0" layoutY="27.0" prefHeight="347.0" prefWidth="353.0" style="-fx-background-color: white; -fx-border-color: black;" visible="false">
+      <HBox spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label layoutX="129.0" layoutY="14.0" text="ADD INGREDIENT" />
-            <TextField fx:id="ingredientCreateName" layoutX="14.0" layoutY="54.0" promptText="Enter name">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor>
-            </TextField>
-            <Label layoutX="14.0" layoutY="37.0" text="Name" />
-            <Label layoutX="218.0" layoutY="37.0" text="Type" />
-            <Spinner fx:id="maxThreshold" disable="true" editable="true" layoutX="14.0" layoutY="109.0" />
-            <Label layoutX="17.0" layoutY="92.0" text="Max threshold" />
-            <Label layoutX="18.0" layoutY="145.0" text="Low threshold" />
-            <Spinner fx:id="lowThreshold" disable="true" editable="true" layoutX="14.0" layoutY="161.0" />
-            <Label layoutX="224.0" layoutY="101.0" text="Measuring Units" />
-            <ChoiceBox fx:id="measuringUnitChoice" disable="true" layoutX="224.0" layoutY="122.0" prefHeight="25.0" prefWidth="113.0" />
-            <ChoiceBox fx:id="foodType" disable="true" layoutX="218.0" layoutY="54.0" prefHeight="25.0" prefWidth="113.0" />
-            <Button layoutX="129.0" layoutY="294.0" mnemonicParsing="false" onAction="#addIngredient" text="Add Ingredient" />
-            <Label fx:id="errorLabel" layoutX="68.0" layoutY="277.0" text="*there is already an existing ingriedient" textFill="RED" visible="false" />
-            <Button fx:id="backoutButton" layoutX="294.0" layoutY="10.0" mnemonicParsing="false" onAction="#resetForm" text="Exit" />
+            <!-- Main Workspace -->
+            <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-padding: 12 16 12 16;">
+                     <children>
+                        <Button graphicTextGap="2.0" mnemonicParsing="false" onAction="#backout" prefHeight="32.0" prefWidth="34.0" style="-fx-background-color: #F5EFE8; -fx-background-radius: 8;">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <graphic>
+                              <ImageView fitHeight="15.0" fitWidth="17.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/backoutIcon.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <VBox spacing="1.0">
+                           <children>
+                              <Label style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #231812;" text="INVENTORY" />
+                              <Label style="-fx-font-size: 11px; -fx-text-fill: #7D6D63;" text="Manage ingredients and stock thresholds" />
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="addIngredientButton" mnemonicParsing="false" onAction="#addIngredientButton" prefHeight="34.0" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 6 16 6 16;" text="Add Ingredient">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <VBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #EAE1D7; -fx-border-radius: 14;" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <ListView fx:id="inventoryListView" onEditStart="#initialize" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <!-- Slim Right Navigation Rail -->
+            <VBox alignment="TOP_CENTER" minWidth="78.0" prefWidth="82.0" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-border-color: transparent transparent transparent #EAE1D7;">
+               <padding>
+                  <Insets bottom="16.0" left="8.0" right="8.0" top="16.0" />
+               </padding>
+               <children>
+                  <StackPane maxHeight="42.0" maxWidth="42.0" minHeight="42.0" minWidth="42.0" style="-fx-background-color: #8B3A22; -fx-background-radius: 12;">
+                     <children>
+                        <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="AC" />
+                     </children>
+                  </StackPane>
+                  <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7D6D63;" text="AASTMT" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#backout" style="-fx-background-color: transparent; -fx-text-fill: #7D6D63; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 10 4 10 4;" text="Admin">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #F4ECE4; -fx-text-fill: #8B3A22; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 4 10 4;" text="Stock">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Region VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
          </children>
-      </AnchorPane>
-      <AnchorPane fx:id="editItemPopup" layoutX="134.0" layoutY="37.0" prefHeight="347.0" prefWidth="353.0" style="-fx-background-color: white; -fx-border-color: black;" visible="false">
+      </HBox>
+      <StackPane pickOnBounds="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label layoutX="129.0" layoutY="14.0" text="EDIT INGREDIENT" />
-            <TextField fx:id="editIngredientName" layoutX="14.0" layoutY="54.0" promptText="Enter name">
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor>
-            </TextField>
-            <Label layoutX="14.0" layoutY="37.0" text="Name" />
-            <Label layoutX="218.0" layoutY="37.0" text="Type" />
-            <Spinner fx:id="editMaxThreshold" editable="true" layoutX="14.0" layoutY="109.0" />
-            <Label layoutX="17.0" layoutY="92.0" text="Max threshold" />
-            <Label layoutX="18.0" layoutY="145.0" text="Low threshold" />
-            <Spinner fx:id="editLowThreshold" editable="true" layoutX="14.0" layoutY="161.0" />
-            <Label layoutX="224.0" layoutY="101.0" text="Measuring Units" />
-            <ChoiceBox fx:id="editMeasuringUnitChoice" layoutX="224.0" layoutY="122.0" prefHeight="25.0" prefWidth="113.0" />
-            <ChoiceBox fx:id="editFoodType" layoutX="218.0" layoutY="54.0" prefHeight="25.0" prefWidth="113.0" />
-            <Button layoutX="115.0" layoutY="294.0" mnemonicParsing="false" onAction="#updateItem" text="Update Ingredient" />
-            <Label fx:id="errorLabel1" layoutX="68.0" layoutY="277.0" text="*there is already an existing ingriedient" textFill="RED" visible="false" />
-            <Button fx:id="backoutButton2" layoutX="294.0" layoutY="10.0" mnemonicParsing="false" onAction="#resetForm" text="Exit" />
+            <AnchorPane fx:id="addIngredientPopup" maxHeight="347.0" maxWidth="353.0" prefHeight="347.0" prefWidth="353.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(55,34,20,0.20), 22, 0, 0, 6);" visible="false">
+               <children>
+                  <Label layoutX="129.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-text-fill: #231812;" text="ADD INGREDIENT" />
+                  <TextField fx:id="ingredientCreateName" layoutX="14.0" layoutY="54.0" promptText="Enter name">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </TextField>
+                  <Label layoutX="14.0" layoutY="37.0" text="Name" />
+                  <Label layoutX="218.0" layoutY="37.0" text="Type" />
+                  <Spinner fx:id="maxThreshold" disable="true" editable="true" layoutX="14.0" layoutY="109.0" />
+                  <Label layoutX="17.0" layoutY="92.0" text="Max threshold" />
+                  <Label layoutX="18.0" layoutY="145.0" text="Low threshold" />
+                  <Spinner fx:id="lowThreshold" disable="true" editable="true" layoutX="14.0" layoutY="161.0" />
+                  <Label layoutX="224.0" layoutY="101.0" text="Measuring Units" />
+                  <ChoiceBox fx:id="measuringUnitChoice" disable="true" layoutX="224.0" layoutY="122.0" prefHeight="25.0" prefWidth="113.0" />
+                  <ChoiceBox fx:id="foodType" disable="true" layoutX="218.0" layoutY="54.0" prefHeight="25.0" prefWidth="113.0" />
+                  <Button layoutX="129.0" layoutY="294.0" mnemonicParsing="false" onAction="#addIngredient" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8;" text="Add Ingredient" />
+                  <Label fx:id="errorLabel" layoutX="68.0" layoutY="277.0" text="*there is already an existing ingriedient" textFill="RED" visible="false" />
+                  <Button fx:id="backoutButton" layoutX="294.0" layoutY="10.0" mnemonicParsing="false" onAction="#resetForm" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Exit" />
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="editItemPopup" maxHeight="347.0" maxWidth="353.0" prefHeight="347.0" prefWidth="353.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE1D7; -fx-border-radius: 14; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(55,34,20,0.20), 22, 0, 0, 6);" visible="false">
+               <children>
+                  <Label layoutX="129.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-text-fill: #231812;" text="EDIT INGREDIENT" />
+                  <TextField fx:id="editIngredientName" layoutX="14.0" layoutY="54.0" promptText="Enter name">
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </TextField>
+                  <Label layoutX="14.0" layoutY="37.0" text="Name" />
+                  <Label layoutX="218.0" layoutY="37.0" text="Type" />
+                  <Spinner fx:id="editMaxThreshold" editable="true" layoutX="14.0" layoutY="109.0" />
+                  <Label layoutX="17.0" layoutY="92.0" text="Max threshold" />
+                  <Label layoutX="18.0" layoutY="145.0" text="Low threshold" />
+                  <Spinner fx:id="editLowThreshold" editable="true" layoutX="14.0" layoutY="161.0" />
+                  <Label layoutX="224.0" layoutY="101.0" text="Measuring Units" />
+                  <ChoiceBox fx:id="editMeasuringUnitChoice" layoutX="224.0" layoutY="122.0" prefHeight="25.0" prefWidth="113.0" />
+                  <ChoiceBox fx:id="editFoodType" layoutX="218.0" layoutY="54.0" prefHeight="25.0" prefWidth="113.0" />
+                  <Button layoutX="115.0" layoutY="294.0" mnemonicParsing="false" onAction="#updateItem" style="-fx-background-color: #8B3A22; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8;" text="Update Ingredient" />
+                  <Label fx:id="errorLabel1" layoutX="68.0" layoutY="277.0" text="*there is already an existing ingriedient" textFill="RED" visible="false" />
+                  <Button fx:id="backoutButton2" layoutX="294.0" layoutY="10.0" mnemonicParsing="false" onAction="#resetForm" style="-fx-background-color: #F5EFE8; -fx-text-fill: #231812; -fx-background-radius: 7;" text="Exit" />
+               </children>
+            </AnchorPane>
          </children>
-      </AnchorPane>
-      <Button graphicTextGap="2.0" layoutX="8.0" layoutY="2.0" mnemonicParsing="false" onAction="#backout" prefHeight="34.0" prefWidth="32.0">
-         <graphic>
-            <ImageView fitHeight="26.0" fitWidth="30.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../images/backoutIcon.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </Button>
+      </StackPane>
    </children>
 </AnchorPane>
